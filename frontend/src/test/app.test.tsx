@@ -28,13 +28,12 @@ afterEach(() => {
 });
 
 const ROUTES: [string, RegExp][] = [
-  ['/', /One team for the/],
+  ['/', /Websites and stories people stop for/],
   ['/tech', /Software that does real work/],
   ['/media', /Photo and video that make people stop scrolling/],
-  ['/events', /Events that run smoothly/],
   ['/work', /Projects we are proud of/],
   ['/packages', /Simple packages/],
-  ['/about', /Three crafts, one team/],
+  ['/about', /Two crafts, one team/],
   ['/contact', /Tell us what you are planning/],
   ['/nope', /This page doesn't exist/],
 ];
@@ -46,7 +45,7 @@ describe('pages', () => {
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeTruthy();
   });
 
-  it('navigates client-side from the header', () => {
+  it('navigates client-side to a division page', () => {
     render(<App />);
     act(() => {
       fireEvent.click(screen.getAllByRole('link', { name: /^Media$/ })[0]);
@@ -55,10 +54,26 @@ describe('pages', () => {
     expect(screen.getByRole('heading', { level: 1, name: /Photo and video/ })).toBeTruthy();
   });
 
-  it('pre-fills the contact form from the URL', () => {
-    history.replaceState(null, '', '/contact?service=events&package=Event%20Story');
+  it('header links jump to home sections, from any page', () => {
+    history.replaceState(null, '', '/about');
     render(<App />);
-    expect((screen.getByLabelText(/^Service/) as HTMLSelectElement).value).toBe('events');
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    const work = Array.from(nav.querySelectorAll('a')).find((a) => a.textContent === 'Work')!;
+    expect(work.getAttribute('href')).toBe('/#work');
+    act(() => {
+      fireEvent.click(work);
+    });
+    expect(window.location.pathname).toBe('/');
+    expect(window.location.hash).toBe('#work');
+    for (const id of ['about', 'services', 'work', 'process', 'packages', 'faq']) {
+      expect(document.getElementById(id)).toBeTruthy();
+    }
+  });
+
+  it('pre-fills the contact form from the URL', () => {
+    history.replaceState(null, '', '/contact?service=media&package=Brand%20Content');
+    render(<App />);
+    expect((screen.getByLabelText(/^Service/) as HTMLSelectElement).value).toBe('media');
   });
 
   it('shows validation errors on an empty contact form', () => {
@@ -80,9 +95,9 @@ describe('local assistant', () => {
   });
 
   it('answers from the content and offers a quote on buying intent', () => {
-    const a = answerLocally([{ role: 'user', content: 'How much does a wedding decor package cost?' }]);
+    const a = answerLocally([{ role: 'user', content: 'How much does a brand photo package cost?' }]);
     expect(a.suggestQuote).toBe(true);
-    expect(a.division).toBe('events');
+    expect(a.division).toBe('media');
     expect(a.text.length).toBeGreaterThan(40);
   });
 

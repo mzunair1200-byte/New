@@ -3,8 +3,9 @@
   "company": {
     "name": "Company Name",
     "nameIsPlaceholder": true,
-    "tagline": "Tech, media and events under one roof",
-    "description": "One team for your website, your content and your event. We build software, shoot photo and video, and run events, so you deal with one partner from start to finish.",
+    "tagline": "A digital agency for tech and media",
+    "description": "A digital agency for brands that want to be noticed. We build websites, apps and AI tools, and we make the photo and video that fill them, so your product and your content come from one team.",
+    "statement": "We're a digital agency that builds websites, apps and AI tools, and makes the photos and films that fill them. One team and one plan, so your brand looks as good as it works.",
     "location": "__PLACEHOLDER__ City, Pakistan",
     "email": "__PLACEHOLDER__@example.com",
     "whatsapp": "__PLACEHOLDER__",
@@ -27,209 +28,390 @@
     {
       "id": "tech",
       "name": "Tech",
-      "color": "#3157ff",
+      "color": "#9d93ff",
       "short": "Websites, apps, AI and automation",
       "headline": "Software that does real work for your business.",
       "intro": "We design and build websites, web apps and mobile apps, and we plug AI and automation into the way you already work. Clean code, clear timelines, and you own everything we ship.",
       "pricing": "quote",
-      "highlights": ["Fixed quote before work starts", "Weekly demos you can click", "You own the code"],
+      "highlights": [
+        "Fixed quote before work starts",
+        "Weekly demos you can click",
+        "You own the code"
+      ],
       "services": [
         {
           "title": "Websites",
           "summary": "Fast, responsive business sites and landing pages that turn visitors into enquiries.",
-          "deliverables": ["Custom design", "Mobile-first build", "Basic SEO setup", "Contact and booking forms"]
+          "deliverables": [
+            "Custom design",
+            "Mobile-first build",
+            "Basic SEO setup",
+            "Contact and booking forms"
+          ]
         },
         {
           "title": "Web and mobile apps",
           "summary": "Dashboards, portals and apps built around your own process, not a template.",
-          "deliverables": ["Product scoping", "Frontend and backend", "Database and APIs", "Launch support"]
+          "deliverables": [
+            "Product scoping",
+            "Frontend and backend",
+            "Database and APIs",
+            "Launch support"
+          ]
         },
         {
           "title": "AI integration",
           "summary": "Chat assistants, document Q&A and AI agents connected to your data and tools.",
-          "deliverables": ["Use-case workshop", "LLM agents and workflows", "Your data, kept private", "Hand-over docs"]
+          "deliverables": [
+            "Use-case workshop",
+            "LLM agents and workflows",
+            "Your data, kept private",
+            "Hand-over docs"
+          ]
         },
         {
           "title": "Workflow automation",
           "summary": "We find the repetitive work in your week and automate it end to end.",
-          "deliverables": ["Process audit", "Integrations between your apps", "Reports and alerts", "Time-saved estimate"]
+          "deliverables": [
+            "Process audit",
+            "Integrations between your apps",
+            "Reports and alerts",
+            "Time-saved estimate"
+          ]
         }
       ],
       "process": [
-        { "title": "Discovery call", "text": "We learn what you need, who it is for and what success looks like." },
-        { "title": "Scope and quote", "text": "You get a written scope, a timeline and a fixed quote before any work starts." },
-        { "title": "Build in sprints", "text": "Weekly progress you can click through, so there are no surprises at the end." },
-        { "title": "Launch and support", "text": "We ship, hand over the code and stay on for fixes and improvements." }
+        {
+          "title": "Discovery call",
+          "text": "We learn what you need, who it is for and what success looks like."
+        },
+        {
+          "title": "Scope and quote",
+          "text": "You get a written scope, a timeline and a fixed quote before any work starts."
+        },
+        {
+          "title": "Build in sprints",
+          "text": "Weekly progress you can click through, so there are no surprises at the end."
+        },
+        {
+          "title": "Launch and support",
+          "text": "We ship, hand over the code and stay on for fixes and improvements."
+        }
       ],
       "faqs": [
-        { "q": "Do I own the code?", "a": "Yes. The code and accounts are yours once the project is paid for." },
-        { "q": "How long does a website take?", "a": "It depends on scope. You get a timeline in writing before we start." },
-        { "q": "Can you work with my existing system?", "a": "Usually, yes. We look at what you have during the discovery call." },
-        { "q": "Can you add an AI assistant to my business?", "a": "Yes. We build assistants that answer from your own documents and data, and connect them to the tools you already use." }
+        {
+          "q": "Do I own the code?",
+          "a": "Yes. The code and accounts are yours once the project is paid for."
+        },
+        {
+          "q": "How long does a website take?",
+          "a": "It depends on scope. You get a timeline in writing before we start."
+        },
+        {
+          "q": "Can you work with my existing system?",
+          "a": "Usually, yes. We look at what you have during the discovery call."
+        },
+        {
+          "q": "Can you add an AI assistant to my business?",
+          "a": "Yes. We build assistants that answer from your own documents and data, and connect them to the tools you already use."
+        }
       ]
     },
     {
       "id": "media",
       "name": "Media",
-      "color": "#ff5b3a",
-      "short": "Photography, videography and editing",
+      "color": "#ffae8a",
+      "short": "Photography, video and social content",
       "headline": "Photo and video that make people stop scrolling.",
-      "intro": "Events, brands, products and people. We plan the shoot, capture it properly and edit it into content you can use straight away, from full galleries to short reels.",
+      "intro": "Brands, products and people. We plan the shoot, capture it properly and edit it into content you can use straight away, from campaign photos to short reels for every platform.",
       "pricing": "packages",
-      "highlights": ["Shot list agreed in advance", "Colour-graded delivery", "Cuts for every platform"],
+      "highlights": [
+        "Shot list agreed in advance",
+        "Colour-graded delivery",
+        "Cuts for every platform"
+      ],
       "services": [
         {
           "title": "Photography",
           "summary": "Event, portrait, product and brand photography, colour-graded and delivered in full galleries.",
-          "deliverables": ["Shot planning", "Professional gear", "Edited high-res photos", "Online gallery"]
+          "deliverables": [
+            "Shot planning",
+            "Professional gear",
+            "Edited high-res photos",
+            "Online gallery"
+          ]
         },
         {
           "title": "Videography",
           "summary": "Highlight films, brand videos and event coverage with clean audio and steady footage.",
-          "deliverables": ["Storyboard or shot list", "Multi-angle coverage", "Licensed music", "4K delivery"]
+          "deliverables": [
+            "Storyboard or shot list",
+            "Multi-angle coverage",
+            "Licensed music",
+            "4K delivery"
+          ]
         },
         {
           "title": "Editing and reels",
           "summary": "Short-form edits for Instagram, TikTok and YouTube, cut for each platform.",
-          "deliverables": ["Vertical and wide cuts", "Captions and titles", "Colour grading", "Fast turnaround"]
+          "deliverables": [
+            "Vertical and wide cuts",
+            "Captions and titles",
+            "Colour grading",
+            "Fast turnaround"
+          ]
         }
       ],
       "process": [
-        { "title": "Brief", "text": "We agree on the story, the shots you need and where the content will be used." },
-        { "title": "Shoot day", "text": "We arrive early, set up properly and capture everything on the list." },
-        { "title": "Edit", "text": "Selection, colour grading and editing, with a preview for your feedback." },
-        { "title": "Deliver", "text": "Final files in the formats you need, ready to post or print." }
-      ],
-      "faqs": [
-        { "q": "How soon do we get the photos?", "a": "Delivery time depends on the package and is agreed before the shoot." },
-        { "q": "Do you travel?", "a": "Yes. Travel outside the city is quoted separately." },
-        { "q": "Can we get raw files?", "a": "Raw files can be added on request. Ask us when you book." }
-      ]
-    },
-    {
-      "id": "events",
-      "name": "Events",
-      "color": "#f5b400",
-      "short": "Decor, planning and event management",
-      "headline": "Events that run smoothly, and look the part.",
-      "intro": "From a family function to a corporate launch, we handle the decor, the vendors and the timeline on the day, so you can be a guest at your own event.",
-      "pricing": "packages",
-      "highlights": ["One coordinator, start to finish", "Mood board before booking", "Team on site all day"],
-      "services": [
         {
-          "title": "Event decor",
-          "summary": "Stage, entrance, table and lighting design built around your theme and venue.",
-          "deliverables": ["Theme and mood board", "Stage and backdrop", "Floral and lighting", "Setup and tear-down"]
+          "title": "Brief",
+          "text": "We agree on the story, the shots you need and where the content will be used."
         },
         {
-          "title": "Event management",
-          "summary": "Planning, vendors, budget and run-of-show, handled by one coordinator.",
-          "deliverables": ["Planning timeline", "Vendor coordination", "Budget tracking", "On-site team"]
+          "title": "Shoot day",
+          "text": "We arrive early, set up properly and capture everything on the list."
         },
         {
-          "title": "Corporate and society events",
-          "summary": "Launches, conferences, campus and society events with branding and logistics covered.",
-          "deliverables": ["Branded setup", "Guest flow and registration", "AV coordination", "Post-event recap"]
+          "title": "Edit",
+          "text": "Selection, colour grading and editing, with a preview for your feedback."
+        },
+        {
+          "title": "Deliver",
+          "text": "Final files in the formats you need, ready to post or print."
         }
       ],
-      "process": [
-        { "title": "Consultation", "text": "Date, guest count, venue, budget and the feel you want." },
-        { "title": "Concept", "text": "A mood board and a plan you can approve, with clear costs." },
-        { "title": "Coordination", "text": "We book and manage vendors and keep you updated." },
-        { "title": "Event day", "text": "Our team runs the setup and the schedule, start to finish." }
-      ],
       "faqs": [
-        { "q": "How early should we book?", "a": "The earlier the better, especially in wedding season. Ask about your date." },
-        { "q": "Do you work with our venue?", "a": "Yes. We visit or coordinate with the venue during planning." },
-        { "q": "Is a deposit needed?", "a": "Yes, a deposit confirms the date. The amount is in your quote." }
+        {
+          "q": "How soon do we get the photos?",
+          "a": "Delivery time depends on the package and is agreed before the shoot."
+        },
+        {
+          "q": "Do you travel?",
+          "a": "Yes. Travel outside the city is quoted separately."
+        },
+        {
+          "q": "Can we get raw files?",
+          "a": "Raw files can be added on request. Ask us when you book."
+        }
       ]
     }
   ],
   "combos": [
     {
-      "title": "The covered event",
-      "divisions": ["events", "media", "tech"],
-      "text": "We decorate and run the day, our camera team covers it, and guests RSVP through a page we build for you."
-    },
-    {
       "title": "The brand launch",
-      "divisions": ["media", "tech"],
+      "divisions": [
+        "media",
+        "tech"
+      ],
       "text": "A brand shoot and a website that shows it off, designed together so the photos and the pages feel like one thing."
     },
     {
       "title": "The busy business",
-      "divisions": ["tech", "media"],
+      "divisions": [
+        "tech",
+        "media"
+      ],
       "text": "We automate the repetitive admin in your week, then free up that time with a steady flow of content for your socials."
+    },
+    {
+      "title": "The product drop",
+      "divisions": [
+        "tech",
+        "media"
+      ],
+      "text": "Product photos and a launch reel, plus the landing page and checkout they point to, ready on the same day."
     }
   ],
   "process": [
-    { "title": "Talk", "text": "A free call to understand what you need, your date and your budget." },
-    { "title": "Plan", "text": "A written plan and price, so you know exactly what you are getting." },
-    { "title": "Make", "text": "One team does the work, with updates you can see along the way." },
-    { "title": "Deliver", "text": "Your site, your content or your event, finished and handed over." }
+    {
+      "title": "Talk",
+      "text": "A free call to understand what you need, your timeline and your budget."
+    },
+    {
+      "title": "Plan",
+      "text": "A written plan and price, so you know exactly what you are getting."
+    },
+    {
+      "title": "Make",
+      "text": "One team does the work, with updates you can see along the way."
+    },
+    {
+      "title": "Deliver",
+      "text": "Your site, your app or your content, finished and handed over."
+    }
   ],
   "faqs": [
-    { "q": "Can I hire just one division?", "a": "Yes. Each division works on its own. Combining them simply means one team, one plan and one point of contact." },
-    { "q": "Where are you based?", "a": "We are based in __PLACEHOLDER__ City and work with clients across Pakistan. Tech projects can be done remotely for anyone." },
-    { "q": "How do I get a price?", "a": "Media and event packages have starting prices on the Packages page. Tech projects get a fixed quote after a free call." },
-    { "q": "How fast do you reply?", "a": "We reply to every enquiry within one working day." }
+    {
+      "q": "Can I hire just Tech or just Media?",
+      "a": "Yes. Each side works on its own. Combining them simply means one team, one plan and one point of contact."
+    },
+    {
+      "q": "Where are you based?",
+      "a": "We are based in __PLACEHOLDER__ City and work with clients across Pakistan. Tech projects can be done remotely for anyone."
+    },
+    {
+      "q": "How do I get a price?",
+      "a": "Media packages have starting prices on the Packages page. Tech projects get a fixed quote after a free call."
+    },
+    {
+      "q": "How fast do you reply?",
+      "a": "We reply to every enquiry within one working day."
+    }
   ],
   "packages": [
     {
       "name": "Media Essentials",
-      "divisions": ["media"],
+      "divisions": [
+        "media"
+      ],
       "price": "",
       "priceNote": "starting from",
       "for": "Small events, portraits and product shoots",
-      "includes": ["Photographer for up to 4 hours", "Edited photo gallery", "One 60-second highlight reel", "Online delivery"]
+      "includes": [
+        "Photographer for up to 4 hours",
+        "Edited photo gallery",
+        "One 60-second highlight reel",
+        "Online delivery"
+      ]
     },
     {
-      "name": "Event Story",
-      "divisions": ["media", "events"],
+      "name": "Brand Content",
+      "divisions": [
+        "media"
+      ],
       "price": "",
       "priceNote": "starting from",
-      "for": "Functions and celebrations that need decor and coverage",
-      "includes": ["Theme and decor setup", "Photo and video coverage", "Highlight film and reels", "One coordinator on the day"],
+      "for": "Brands that need fresh photo and video every month",
+      "includes": [
+        "Monthly brand shoot",
+        "Edited photos for web and socials",
+        "Four short reels a month",
+        "Captions and platform cuts"
+      ],
       "popular": true
     },
     {
-      "name": "Full Event",
-      "divisions": ["events", "media", "tech"],
+      "name": "Launch Kit",
+      "divisions": [
+        "media",
+        "tech"
+      ],
       "price": "",
       "priceNote": "starting from",
-      "for": "Weddings, launches and corporate events, fully handled",
-      "includes": ["Full planning and vendor management", "Premium decor and lighting", "Complete photo and video team", "Event website or RSVP page"]
+      "for": "New products and businesses going live",
+      "includes": [
+        "Product or brand shoot",
+        "Launch reel",
+        "One-page website or landing page",
+        "Contact or booking form"
+      ]
     }
   ],
   "techQuote": {
     "title": "Tech projects are quoted",
     "text": "Every website, app or automation is different, so we scope it with you first and send a fixed quote in writing. No surprise invoices.",
-    "steps": ["Free discovery call", "Written scope and timeline", "Fixed quote before we start"]
+    "steps": [
+      "Free discovery call",
+      "Written scope and timeline",
+      "Fixed quote before we start"
+    ]
   },
   "work": [
-    { "title": "Tech project slot", "division": "tech", "kind": "Web app", "summary": "Problem, what we built, and the result. Add a screenshot and one number that shows impact.", "image": "", "featured": true, "placeholder": true },
-    { "title": "Media project slot", "division": "media", "kind": "Brand shoot", "summary": "Add the strongest photo or a frame from the video, plus a one-line description.", "image": "", "featured": true, "placeholder": true },
-    { "title": "Events project slot", "division": "events", "kind": "Event decor", "summary": "Add a wide shot of the setup and say what kind of event it was.", "image": "", "featured": true, "placeholder": true },
-    { "title": "AI and automation slot", "division": "tech", "kind": "AI agent", "summary": "Describe the workflow you automated and the time or cost it saved.", "image": "", "featured": true, "placeholder": true },
-    { "title": "Video project slot", "division": "media", "kind": "Highlight film", "summary": "Link the reel or film and add a still frame as the cover image.", "image": "", "featured": true, "placeholder": true },
-    { "title": "Corporate event slot", "division": "events", "kind": "Launch event", "summary": "Add photos of the stage, branding and guests.", "image": "", "featured": true, "placeholder": true },
-    { "title": "Website project slot", "division": "tech", "kind": "Business website", "summary": "Add a screenshot and a link to the live site.", "image": "", "placeholder": true },
-    { "title": "Reels project slot", "division": "media", "kind": "Short-form", "summary": "Add a vertical cover frame and link the reel.", "image": "", "placeholder": true },
-    { "title": "Wedding or function slot", "division": "events", "kind": "Wedding", "summary": "Add the best photo of the decor and the venue name if the client agrees.", "image": "", "placeholder": true }
+    {
+      "title": "Tech project slot",
+      "division": "tech",
+      "kind": "Web app",
+      "summary": "Problem, what we built, and the result. Add a screenshot and one number that shows impact.",
+      "image": "",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "title": "Media project slot",
+      "division": "media",
+      "kind": "Brand shoot",
+      "summary": "Add the strongest photo or a frame from the video, plus a one-line description.",
+      "image": "",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "title": "AI and automation slot",
+      "division": "tech",
+      "kind": "AI agent",
+      "summary": "Describe the workflow you automated and the time or cost it saved.",
+      "image": "",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "title": "Video project slot",
+      "division": "media",
+      "kind": "Highlight film",
+      "summary": "Link the reel or film and add a still frame as the cover image.",
+      "image": "",
+      "featured": true,
+      "placeholder": true
+    },
+    {
+      "title": "Website project slot",
+      "division": "tech",
+      "kind": "Business website",
+      "summary": "Add a screenshot and a link to the live site.",
+      "image": "",
+      "placeholder": true,
+      "featured": true
+    },
+    {
+      "title": "Reels project slot",
+      "division": "media",
+      "kind": "Short-form",
+      "summary": "Add a vertical cover frame and link the reel.",
+      "image": "",
+      "placeholder": true
+    }
   ],
   "testimonials": [],
   "about": {
-    "headline": "Three crafts, one team, one point of contact.",
+    "headline": "Two crafts, one team, one point of contact.",
     "story": "__PLACEHOLDER__ Founding story in your own words: who started the company, why, and what you care about.",
     "values": [
-      { "title": "Say it plainly", "text": "Clear scopes, clear prices and no jargon. You always know what happens next." },
-      { "title": "Finish properly", "text": "We hand over finished work: tested code, edited files and an event that runs to time." },
-      { "title": "One team", "text": "Tech, media and events sit together, so your project never falls between three vendors." }
+      {
+        "title": "Say it plainly",
+        "text": "Clear scopes, clear prices and no jargon. You always know what happens next."
+      },
+      {
+        "title": "Finish properly",
+        "text": "We hand over finished work: tested code and edited files, ready to use."
+      },
+      {
+        "title": "One team",
+        "text": "Tech and media sit together, so your site and your content never fall between two vendors."
+      }
     ],
     "team": [
-      { "name": "__PLACEHOLDER__", "role": "Founder, Tech" },
-      { "name": "__PLACEHOLDER__", "role": "Lead, Media" },
-      { "name": "__PLACEHOLDER__", "role": "Lead, Events" }
+      {
+        "name": "__PLACEHOLDER__",
+        "role": "Founder, Tech"
+      },
+      {
+        "name": "__PLACEHOLDER__",
+        "role": "Lead, Media"
+      }
     ]
-  }
+  },
+  "stats": [
+    {
+      "value": "__PLACEHOLDER__",
+      "label": "Projects delivered"
+    },
+    {
+      "value": "__PLACEHOLDER__",
+      "label": "Client satisfaction"
+    },
+    {
+      "value": "__PLACEHOLDER__",
+      "label": "Years of experience"
+    }
+  ]
 }

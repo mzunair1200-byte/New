@@ -30,7 +30,6 @@ const SYNONYMS: Record<string, string[]> = {
   automation: ['automate', 'workflow', 'integration'],
   photo: ['photography', 'photographer', 'pictures', 'shoot', 'tasveer'],
   video: ['videography', 'film', 'reel', 'reels', 'videographer'],
-  event: ['events', 'decor', 'decoration', 'wedding', 'shaadi', 'mehndi', 'barat', 'walima', 'function', 'party', 'launch'],
   price: ['cost', 'rate', 'rates', 'charges', 'fee', 'budget', 'kitna', 'kitne', 'paise', 'quote', 'package', 'packages'],
   contact: ['phone', 'whatsapp', 'email', 'call', 'number', 'reach'],
   location: ['where', 'city', 'based', 'office', 'address'],
@@ -121,7 +120,6 @@ export function detectDivision(text: string): DivisionId | null {
   const t = tokenize(text);
   if (t.some((w) => ['website', 'app', 'ai', 'automation', 'software'].includes(w))) return 'tech';
   if (t.some((w) => ['photo', 'video', 'editing'].includes(w))) return 'media';
-  if (t.some((w) => ['event'].includes(w))) return 'events';
   return null;
 }
 
@@ -136,7 +134,7 @@ export function answerLocally(messages: ChatMessage[]) {
       intent: 'greeting',
       division: null,
       suggestQuote: false,
-      text: `Hi! I can answer questions about our three divisions: Tech (websites, apps, AI and automation), Media (photo, video and reels) and Events (decor and event management). What are you planning?`,
+      text: `Hi! I can answer questions about what we do: Tech (websites, apps, AI and automation) and Media (photo, video and reels). What are you planning?`,
     };
   }
 

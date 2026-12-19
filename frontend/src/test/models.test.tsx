@@ -1,40 +1,44 @@
 /**
- * Mounts each hand-built 3D model in React Three Fiber's test renderer (a mock
+ * Mounts each hand-built 3D object in React Three Fiber's test renderer (a mock
  * WebGL context) and runs some frames. Catches errors in model code without a browser.
  */
 import ReactThreeTestRenderer from '@react-three/test-renderer';
 import { describe, expect, it } from 'vitest';
-import { Camera } from '../three/models/Camera';
-import { Laptop } from '../three/models/Laptop';
-import { MirrorBall } from '../three/models/MirrorBall';
+import { GlassCube } from '../three/models/GlassCube';
+import { Lens } from '../three/models/Lens';
+
+const instanced = (n: { instance: unknown }) => (n.instance as { isInstancedMesh?: boolean }).isInstancedMesh === true;
 
 describe('3D models', () => {
-  it('laptop builds its keyboard and opens the lid', async () => {
-    const openRef = { current: 0 };
-    const r = await ReactThreeTestRenderer.create(<Laptop openRef={openRef} />);
-    openRef.current = 1;
-    await r.advanceFrames(30, 1 / 30);
-    // the lid is the group hinged at the back edge; after 1s it should have swung open (radians)
-    const opened = r.scene.findAll((n) => n.type === 'Group' && n.instance.rotation.x < -1);
-    expect(opened.length).toBe(1);
-    const keys = r.scene.findAll((n) => (n.instance as { isInstancedMesh?: boolean }).isInstancedMesh === true);
-    expect(keys.length).toBe(1);
+  it('glass cube pulls its data blocks into a tight grid', async () => {
+    const assembleRef = { current: 0 };
+    const r = await ReactThreeTestRenderer.create(<GlassCube quality="low" assembleRef={assembleRef} />);
+    await r.advanceFrames(2, 1 / 30);
+    const blocks = r.scene.findAll(instanced);
+    expect(blocks.length).toBe(1);
+    const mesh = blocks[0].instance as unknown as { count: number; getMatrixAt: (i: number, m: unknown) => void };
+    expect(mesh.count).toBe(27);
+    // The corner block sits further out when loose than when assembled.
+    const { Matrix4, Vector3 } = await import('three');
+    const corner = () => {
+      const m = new Matrix4();
+      mesh.getMatrixAt(0, m);
+      return new Vector3().setFromMatrixPosition(m).length();
+    };
+    const loose = corner();
+    assembleRef.current = 1;
+    await r.advanceFrames(2, 1 / 30);
+    expect(corner()).toBeLessThan(loose);
   });
 
-  it('camera lens turns its focus ring', async () => {
+  it('lens builds its barrel and turns the focus ring', async () => {
     const focusRef = { current: 0 };
-    const r = await ReactThreeTestRenderer.create(<Camera focusRef={focusRef} />);
+    const r = await ReactThreeTestRenderer.create(<Lens quality="low" focusRef={focusRef} />);
     focusRef.current = 1;
     await r.advanceFrames(30, 1 / 30);
-    const meshes = r.scene.findAll((n) => n.type === 'Mesh');
-    expect(meshes.length).toBeGreaterThan(15);
-  });
-
-  it('mirror ball lays out its tiles', async () => {
-    const r = await ReactThreeTestRenderer.create(<MirrorBall lights={1} dense />);
-    await r.advanceFrames(5, 1 / 30);
-    const tiles = r.scene.findAll((n) => (n.instance as { isInstancedMesh?: boolean }).isInstancedMesh === true);
-    expect(tiles.length).toBeGreaterThan(0);
-    expect((tiles[0].instance as unknown as { count: number }).count).toBeGreaterThan(800);
+    const ridges = r.scene.findAll(instanced);
+    expect(ridges.length).toBe(1);
+    const ring = r.scene.findAll((n) => n.type === 'Group' && n.instance.rotation.z > 0.5);
+    expect(ring.length).toBe(1);
   });
 });

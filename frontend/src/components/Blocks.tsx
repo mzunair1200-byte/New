@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import { CONTENT, getDivision, isPlaceholder, type DivisionId, type Package, type WorkItem } from '../lib/content';
 import { Link } from '../lib/router';
+import { asset } from '../three/quality';
 import { CoverArt } from './Art';
 import { Arrow } from './Icons';
 
@@ -19,16 +20,18 @@ export function Chip({ id }: { id: DivisionId }) {
   );
 }
 
-export function CtaBand({ title = 'Tell us what you are planning.', text }: { title?: string; text?: string }) {
+const CTA_TITLE = (
+  <>
+    Let&rsquo;s make something people <span className="serif">stop for.</span>
+  </>
+);
+
+export function CtaBand({ title = CTA_TITLE, text }: { title?: ReactNode; text?: string }) {
   return (
     <section className="section" style={{ paddingTop: 0 }}>
       <div className="container">
         <div className="cta-band reveal on-dark">
-          <svg className="shapes" viewBox="0 0 300 300" aria-hidden="true">
-            <rect x="40" y="60" width="110" height="110" rx="26" fill="#3157ff" transform="rotate(-14 95 115)" />
-            <circle cx="215" cy="95" r="52" fill="#ff5b3a" />
-            <ellipse cx="185" cy="225" rx="62" ry="34" fill="none" stroke="#f5b400" strokeWidth="26" />
-          </svg>
+          <img className="cta-art" src={asset('renders/both.webp')} alt="" loading="lazy" width={1120} height={800} />
           <div>
             <h2>{title}</h2>
             <p>{text ?? `A free first call, a clear plan and one team from start to finish. ${CONTENT.company.responseTime}`}</p>

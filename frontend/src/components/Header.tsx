@@ -1,19 +1,31 @@
 import { useEffect, useState } from 'react';
-import { CONTENT, DIVISIONS } from '../lib/content';
+import { CONTENT } from '../lib/content';
+import { useActiveSection } from '../lib/hooks';
 import { Link, useRouter } from '../lib/router';
+import { scrollToTop } from '../lib/scroll';
 import { Logo } from './Logo';
+import { SectionLink } from './SectionLink';
 
-const NAV = [
-  ...DIVISIONS.map((d) => ({ label: d.name, to: `/${d.id}`, color: d.color })),
-  { label: 'Work', to: '/work', color: '' },
-  { label: 'Packages', to: '/packages', color: '' },
-  { label: 'About', to: '/about', color: '' },
+/**
+ * The home page is one long page in this order; the header jumps between its
+ * sections and highlights the one being read. Detail pages (/tech, /work, ...)
+ * are reached from those sections and from the footer.
+ */
+export const SECTIONS = [
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'work', label: 'Work' },
+  { id: 'process', label: 'Process' },
+  { id: 'packages', label: 'Packages' },
+  { id: 'faq', label: 'FAQ' },
 ];
+const SECTION_IDS = SECTIONS.map((s) => s.id);
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { page } = useRouter();
+  const active = useActiveSection(SECTION_IDS, page === 'home');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -34,17 +46,33 @@ export function Header() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' menu-open' : ''}`}>
       <div className="container bar">
-        <Link to="/" className="brand" aria-label="Home">
+        <Link
+          to="/"
+          className="brand"
+          aria-label="Home"
+          onClick={(e) => {
+            // Already home: the logo takes you back to the top.
+            if (page === 'home') {
+              e.preventDefault();
+              setOpen(false);
+              if (window.location.hash) history.replaceState(null, '', window.location.pathname);
+              scrollToTop();
+            }
+          }}
+        >
           <Logo />
         </Link>
         <nav className={`nav${open ? ' is-open' : ''}`} aria-label="Main" data-lenis-prevent>
           <ul id="nav-list" className="nav-list">
-            {NAV.map((item) => (
-              <li key={item.to}>
-                <Link to={item.to}>
-                  {item.color && <span className="nav-dot" style={{ background: item.color }} aria-hidden="true" />}
+            {SECTIONS.map((item) => (
+              <li key={item.id}>
+                <SectionLink
+                  id={item.id}
+                  aria-current={active === item.id ? 'location' : undefined}
+                  onClick={() => setOpen(false)}
+                >
                   {item.label}
-                </Link>
+                </SectionLink>
               </li>
             ))}
             <li className="nav-cta-mobile">
@@ -55,7 +83,8 @@ export function Header() {
           </ul>
         </nav>
         <Link to="/contact" className="btn btn--sm header-cta">
-          {CONTENT.cta.label}
+          <span className="cta-long">{CONTENT.cta.label}</span>
+          <span className="cta-short" aria-hidden="true">{CONTENT.cta.short}</span>
         </Link>
         <button
           className="menu-toggle"

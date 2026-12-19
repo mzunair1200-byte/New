@@ -1,10 +1,9 @@
 # Company website
 
-Website for a company with three divisions under one roof:
+Website for a digital agency with two sides under one roof:
 
 - **Tech**: websites, web and mobile apps, AI integration, workflow automation
 - **Media**: photography, videography, editing and reels
-- **Events**: decor, planning and event management
 
 Every page leads to one action: **Book a free consultation**. Visitors can also
 ask the company's **AI assistant**, which answers only from the company's own

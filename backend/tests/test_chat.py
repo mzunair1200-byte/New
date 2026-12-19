@@ -26,10 +26,10 @@ def test_greeting(client):
 
 
 def test_grounded_answer_with_quote_offer(client):
-    meta, reply = ask(client, "How much is a wedding decor package?")
+    meta, reply = ask(client, "How much is a brand photo package?")
     assert meta["intent"] == "quote"
     assert meta["suggest_quote"] is True
-    assert meta["division"] == "events"
+    assert meta["division"] == "media"
     assert "package" in reply.lower()
 
 
@@ -70,7 +70,7 @@ def groq_client(client, monkeypatch):
 
     async def fake_stream(settings, messages):
         seen["messages"] = messages
-        for chunk in ["Our ", "Event Story ", "package ", "covers decor and coverage."]:
+        for chunk in ["Our ", "Brand Content ", "package ", "covers monthly shoots and reels."]:
             yield chunk
 
     monkeypatch.setattr(assistant, "stream_chat_completion", fake_stream)
@@ -79,13 +79,13 @@ def groq_client(client, monkeypatch):
 
 def test_llm_mode_streams_and_grounds(groq_client):
     client, seen = groq_client
-    meta, reply = ask(client, "What is included in the event packages?")
+    meta, reply = ask(client, "What is included in the Brand Content package?")
     assert meta["mode"] == "ai"
-    assert reply == "Our Event Story package covers decor and coverage."
+    assert reply == "Our Brand Content package covers monthly shoots and reels."
     system = seen["messages"][0]
     assert system["role"] == "system"
     assert "Answer ONLY from the FACTS" in system["content"]
-    assert "Event Story" in system["content"]
+    assert "Brand Content" in system["content"]
 
 
 def test_llm_failure_falls_back(groq_client, monkeypatch):

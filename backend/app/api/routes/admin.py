@@ -16,7 +16,7 @@ router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(requir
 @router.get("/enquiries", response_model=EnquiryPage)
 def list_enquiries(
     status_: Literal["new", "contacted", "won", "lost", "spam"] | None = Query(default=None, alias="status"),
-    service: Literal["tech", "media", "events", "combo"] | None = None,
+    service: Literal["tech", "media", "combo"] | None = None,
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),

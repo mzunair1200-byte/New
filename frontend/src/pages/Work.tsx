@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CtaBand, WorkCard } from '../components/Blocks';
 import { COMPANY, CONTENT, DIVISIONS, type DivisionId } from '../lib/content';
-import { useReveal, useTitle } from '../lib/hooks';
+import { useDarkHeader, useReveal, useTitle } from '../lib/hooks';
 import { useRouter } from '../lib/router';
 
 type Filter = 'all' | DivisionId;
@@ -16,6 +16,7 @@ export default function Work() {
     if (f && DIVISIONS.some((d) => d.id === f)) setFilter(f as DivisionId);
   }, [params]);
   useReveal([filter]);
+  const hero = useDarkHeader<HTMLElement>();
 
   const items = CONTENT.work.filter((w) => filter === 'all' || w.division === filter);
   const filters: { id: Filter; label: string; color?: string }[] = [
@@ -25,16 +26,18 @@ export default function Work() {
 
   return (
     <>
-      <section className="page-hero">
+      <section ref={hero} className="page-hero page-hero--dark">
         <div className="container inner">
           <span className="kicker">Work</span>
-          <h1>Projects we are proud of.</h1>
-          <p className="lead">Websites and AI tools, shoots and films, launches and celebrations. Filter by division to see one craft at a time.</p>
+          <h1>
+            Projects we are <span className="serif">proud of.</span>
+          </h1>
+          <p className="lead">Websites, apps and AI tools, shoots, films and reels. Filter by side to see one craft at a time.</p>
         </div>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <div className="filter-bar" role="group" aria-label="Filter work by division">
+          <div className="filter-bar" role="group" aria-label="Filter work by side">
             {filters.map((f) => (
               <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
                 {f.color && <span className="nav-dot" style={{ background: f.color }} aria-hidden="true" />}

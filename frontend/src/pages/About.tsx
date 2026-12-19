@@ -1,16 +1,17 @@
 import { CtaBand, PlaceholderNote } from '../components/Blocks';
 import { LogoMark } from '../components/Logo';
 import { COMPANY, CONTENT, DIVISIONS, clean, isPlaceholder } from '../lib/content';
-import { useReveal, useTitle } from '../lib/hooks';
+import { useDarkHeader, useReveal, useTitle } from '../lib/hooks';
 
 export default function About() {
   useTitle(`About | ${COMPANY.name}`);
   useReveal();
   const a = CONTENT.about;
+  const hero = useDarkHeader<HTMLElement>();
   const colors = DIVISIONS.map((d) => d.color);
   return (
     <>
-      <section className="page-hero">
+      <section ref={hero} className="page-hero page-hero--dark">
         <div className="container inner">
           <span className="kicker">About</span>
           <h1>{a.headline}</h1>
@@ -40,8 +41,9 @@ export default function About() {
       <section className="section section--ink">
         <div className="container">
           <div className="section-head reveal">
-            <span className="kicker">What we stand for</span>
-            <h2>How we work with every client.</h2>
+            <h2 className="two-tone">
+              <span>What we stand for.</span> How we work with <span className="serif">every client.</span>
+            </h2>
           </div>
           <div className="grid-3">
             {a.values.map((v) => (
@@ -57,14 +59,15 @@ export default function About() {
       <section className="section">
         <div className="container">
           <div className="section-head reveal">
-            <span className="kicker">Team</span>
-            <h2>The people you will work with.</h2>
+            <h2 className="two-tone">
+              <span>Team.</span> The people you will <span className="serif">work with.</span>
+            </h2>
           </div>
           <div className="grid-3">
             {a.team.map((m, i) => (
               <article key={i} className="team-card reveal">
-                <div className="photo" style={{ background: colors[i % 3] }}>
-                  <LogoMark size={64} ring={i === 2 ? '#0b0c0f' : '#ffffff'} />
+                <div className="photo" style={{ background: colors[i % colors.length] }}>
+                  <LogoMark size={64} ring="#ffffff" />
                 </div>
                 {isPlaceholder(m.name) ? (
                   <h3 className="ph" title="Placeholder: team member name and photo">Name to add</h3>

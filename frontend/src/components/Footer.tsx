@@ -71,7 +71,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-word" aria-hidden="true">
-          Tech. Media. Events.
+          Tech × Media.
         </div>
         <div className="footer-bottom">
           <p>© {year} {COMPANY.name}. All rights reserved.</p>

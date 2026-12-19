@@ -53,8 +53,6 @@ def detect_division(text: str) -> str | None:
         return "tech"
     if tokens & {"photo", "video", "editing"}:
         return "media"
-    if "event" in tokens:
-        return "events"
     return None
 
 
@@ -76,8 +74,8 @@ def fallback_answer(kb: KnowledgeBase, u: Understanding) -> str:
     """Answer without an LLM, straight from the matching facts."""
     if u.intent == "greeting":
         return (
-            "Hi! I can answer questions about our three divisions: Tech (websites, apps, AI and automation), "
-            "Media (photo, video and reels) and Events (decor and event management). What are you planning?"
+            "Hi! I can answer questions about what we do: Tech (websites, apps, AI and automation) "
+            "and Media (photo, video and reels). What are you planning?"
         )
     if u.intent == "off_topic":
         return (
@@ -95,7 +93,7 @@ def fallback_answer(kb: KnowledgeBase, u: Understanding) -> str:
 
 def system_prompt(kb: KnowledgeBase, u: Understanding) -> str:
     facts = "\n".join(f"- {h.fact.text}" for h in u.hits) or "- (no matching facts)"
-    return f"""You are the website assistant for {kb.company_name}, a company with three divisions: Tech (websites, apps, AI integration, automation), Media (photography, videography, editing) and Events (decor, planning, event management).
+    return f"""You are the website assistant for {kb.company_name}, a digital agency with two sides: Tech (websites, apps, AI integration, automation) and Media (photography, videography, editing). It does not offer event decor or event management.
 
 Rules:
 - Answer ONLY from the FACTS below. If the facts don't cover something, say you're not sure and suggest the contact form.
