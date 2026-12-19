@@ -144,12 +144,15 @@ export function Hero() {
             </p>
             <div className="btn-row">
               <Link to="/contact" className="btn btn--grad">
-                {CONTENT.cta.label} <Arrow />
+                <span className="cta-long">{CONTENT.cta.label}</span>
+                <span className="cta-short" aria-hidden="true">{CONTENT.cta.short}</span> <Arrow />
               </Link>
               <SectionLink id="work" className="text-link">
                 See our work
               </SectionLink>
             </div>
+            {/* Say why to act now in words, next to the button. */}
+            <p className="cta-note">Free and no obligation. {CONTENT.company.responseTime}</p>
           </div>
           <StatsCard />
           <ProcessStrip />

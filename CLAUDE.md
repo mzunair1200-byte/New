@@ -126,7 +126,7 @@ pytest
 - [ ] Portfolio: replace the 9 slots in `work` with real projects and images (`frontend/public/work/`)
 - [ ] Testimonials (section stays hidden until real quotes with permission are added)
 - [ ] About: founding story, team names and photos
-- [ ] Domain, social share image (`frontend/public/og.jpg`, 1200x630)
+- [ ] Domain (then make `og:image`/`twitter:image` in `frontend/index.html` absolute URLs). Share image `frontend/public/og.jpg` exists; re-make it once the name is set.
 
 ## Progress log
 
@@ -170,6 +170,14 @@ pytest
 
 - **2026-12-19**: Pull request #1 (rounds 3 and 4) merged into main. Docs
   tidied to match: Tech and Media only, dusk glass look, portal hero.
+
+- **2026-12-19 (round 5)**: Polish pass against a 17-point checklist: share
+  image + Open Graph/Twitter tags, no text under 13px, eased (scrim) gradients
+  on all overlays, shadows tinted indigo (`--shadow`), slashed zeros, hanging
+  quote helper (`.hang`), "Free and no obligation" line under the hero button,
+  hero button and link on one line on phones, darker phone hero shade, 3D drops
+  quality then resolution to stay above 30 fps. Audit script found no sideways
+  scroll on any page at 360px.
 
 ## Next goals (website)
 

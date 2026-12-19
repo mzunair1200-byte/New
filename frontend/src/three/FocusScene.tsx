@@ -31,18 +31,23 @@ function AutoTurn({ children, enabled }: { children: ReactNode; enabled: boolean
 export default function FocusScene({ focus, paused = false }: { focus: DivisionId; paused?: boolean }) {
   const [quality, setQuality] = useState<Quality>(() => detectQuality());
   const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
+  const [dpr, setDpr] = useState<number | null>(null);
   const v = VIEW[focus];
   const model = focus === 'tech' ? <GlassCube quality={quality} assemble={1} /> : <Lens quality={quality} focus={1} />;
 
   return (
     <Canvas
-      dpr={quality === 'high' ? [1, 1.75] : [1, 1.25]}
+      dpr={dpr ?? (quality === 'high' ? [1, 1.75] : [1, 1.25])}
       frameloop={paused ? 'never' : 'always'}
       camera={{ fov: 32, position: [0, 0.4, 8] }}
       gl={{ antialias: quality !== 'high', alpha: true }}
       aria-hidden="true"
     >
-      <PerformanceMonitor onDecline={() => setQuality('low')} />
+      {/* Keep the frame rate at 30+ fps: first drop to the light quality tier, then lower the resolution. */}
+      <PerformanceMonitor
+        bounds={() => [30, 58]}
+        onDecline={() => (quality === 'high' ? setQuality('low') : setDpr(1))}
+      />
       <Suspense fallback={null}>
         <StudioLights />
         {/* A glow in the division's colour behind the object, so the glass has light to bend */}

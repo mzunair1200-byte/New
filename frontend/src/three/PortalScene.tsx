@@ -440,16 +440,21 @@ export function PortalWorld({ quality }: { quality: Quality }) {
 export default function PortalScene({ progress, paused, quality: initial }: { progress: MutableRefObject<number>; paused: boolean; quality: Quality }) {
   const [quality, setQuality] = useState<Quality>(initial);
   const high = quality === 'high';
+  const [dpr, setDpr] = useState<number | null>(null);
   return (
     <Canvas
       shadows
-      dpr={high ? [1, 1.75] : [1, 1.25]}
+      dpr={dpr ?? (high ? [1, 1.75] : [1, 1.25])}
       frameloop={paused ? 'never' : 'always'}
       camera={{ fov: 38, position: [-0.6, 1.9, 16], near: 0.1, far: 200 }}
       gl={{ antialias: !high, powerPreference: 'high-performance', alpha: false }}
       aria-hidden="true"
     >
-      <PerformanceMonitor onDecline={() => setQuality('low')} />
+      {/* Keep the frame rate at 30+ fps: first drop to the light quality tier, then lower the resolution. */}
+      <PerformanceMonitor
+        bounds={() => [30, 58]}
+        onDecline={() => (quality === 'high' ? setQuality('low') : setDpr(1))}
+      />
       <Suspense fallback={null}>
         <PortalWorld quality={quality} />
       </Suspense>
