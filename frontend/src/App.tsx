@@ -69,7 +69,7 @@ export default function App() {
         </div>
       )}
       <Header />
-      <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
+      <main id="main" tabIndex={-1}>
         <Page />
       </main>
       <Footer />

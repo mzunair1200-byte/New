@@ -37,7 +37,7 @@ export function CtaBand({ title = CTA_TITLE, text }: { title?: ReactNode; text?:
             <p>{text ?? `A free first call, a clear plan and one team from start to finish. ${CONTENT.company.responseTime}`}</p>
           </div>
           <div className="btn-row">
-            <Link to="/contact" className="btn btn--light">
+            <Link to="/contact" className="btn btn--grad">
               {CONTENT.cta.label} <Arrow />
             </Link>
           </div>
@@ -120,7 +120,7 @@ export function PackageCard({ pkg }: { pkg: Package }) {
       </ul>
       <Link
         to={`/contact?service=${service}&package=${encodeURIComponent(pkg.name)}`}
-        className={`btn${pkg.popular ? ' btn--light' : ' btn--ghost'}`}
+        className={`btn${pkg.popular ? ' btn--grad' : ' btn--ghost'}`}
       >
         Ask about {pkg.name} <Arrow />
       </Link>

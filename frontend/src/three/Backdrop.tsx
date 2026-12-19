@@ -21,9 +21,11 @@ function useGlowTexture() {
     const g = c.getContext('2d');
     if (g) {
       const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-      grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(0.35, 'rgba(255,255,255,0.35)');
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      // Eased falloff (no visible ring where the glow ends).
+      for (let i = 0; i <= 16; i++) {
+        const t = i / 16;
+        grad.addColorStop(t, `rgba(255,255,255,${Math.pow(1 - t, 2.2).toFixed(4)})`);
+      }
       g.fillStyle = grad;
       g.fillRect(0, 0, 256, 256);
     }

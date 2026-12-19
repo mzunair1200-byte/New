@@ -68,6 +68,12 @@ pytest
 - Tech is lavender `#9d93ff`, Media is peach `#ffae8a`; accents use the
   lavender-to-peach gradient (`--grad`). Main button: `.btn--grad`.
 - Type: Instrument Serif for headlines, Inter Tight for UI, Inter for body.
+  **Five font sizes only** (`--fs-display`, `--fs-title`, `--fs-lead`,
+  `--fs-body`, `--fs-small`); never add a raw `font-size` value.
+- Grays are all cool (blue-leaning). Status colours are tokens (`--ok`,
+  `--warn`, `--err`) in the same pastel family. Shadows use `--shadow` (indigo).
+- Every fade uses eased ("scrim") stops, never a two-stop linear fade.
+- Markers (label dots, the note dot) hang in the margin so text lines share one edge.
 - Shape language: square = Tech, circle = Media; the logo overlaps them.
 - A teammate will own the visual design later; keep tokens at the top of
   `frontend/src/styles/global.css` so it is easy to restyle.
@@ -93,7 +99,8 @@ pytest
   toward the portal. Still render: `public/renders/portal.webp` (fallback).
 - **Division pages**: glass block with 27 glowing data cubes (Tech) and a
   camera lens (Media), `FocusScene.tsx`. Stills in `public/renders/{tech,media,both}.webp`
-  still use the old cobalt/coral colours; re-render them.
+  (lavender/peach). The still always sits under the canvas and the canvas
+  cross-fades in once it has drawn (`ReadySignal.tsx`), so swaps never flash.
 - **Quality tiers** (`quality.ts`): "high" adds bloom/vignette, reflections and
   shadows; "low" (phones, weak GPUs) skips them. No WebGL or reduced motion shows stills.
 - **Real models**: export from Blender as .glb, compress with gltf-transform
@@ -126,7 +133,7 @@ pytest
 - [ ] Portfolio: replace the 9 slots in `work` with real projects and images (`frontend/public/work/`)
 - [ ] Testimonials (section stays hidden until real quotes with permission are added)
 - [ ] About: founding story, team names and photos
-- [ ] Domain, social share image (`frontend/public/og.jpg`, 1200x630)
+- [ ] Domain (then make `og:image`/`twitter:image` in `frontend/index.html` absolute URLs). Share image `frontend/public/og.jpg` exists; re-make it once the name is set.
 
 ## Progress log
 
@@ -171,22 +178,36 @@ pytest
 - **2026-12-19**: Pull request #1 (rounds 3 and 4) merged into main. Docs
   tidied to match: Tech and Media only, dusk glass look, portal hero.
 
+- **2026-12-19 (round 5)**: Polish pass against a 17-point checklist: share
+  image + Open Graph/Twitter tags, no text under 13px, eased (scrim) gradients
+  on all overlays, shadows tinted indigo (`--shadow`), slashed zeros, hanging
+  quote helper (`.hang`), "Free and no obligation" line under the hero button,
+  hero button and link on one line on phones, darker phone hero shade, 3D drops
+  quality then resolution to stay above 30 fps. Audit script found no sideways
+  scroll on any page at 360px.
+
+- **2026-12-19 (round 6)**: 20-rule polish pass, measured in the browser:
+  exactly five font sizes per screen, grays all cool, palette status colours,
+  eased stops on every gradient (radial glows and canvas glows too), still
+  image under the 3D with a cross-fade (no flash), stills re-rendered in the
+  new colours, focus ring kept on inputs, row highlights that extend past the
+  text, page heroes and label dots on one left edge, nothing wider than the
+  screen at 320px.
+
 ## Next goals (website)
 
 1. Fill in the placeholders above, starting with the name and contact details.
 2. Check every page in a real browser (desktop and phone): the portal hero's
    camera walk, text readability over the 3D, and frame rate on low-end Android.
-3. Re-render the division stills (`public/renders/{tech,media,both}.webp`) in the
-   lavender/peach colours; they still use the old cobalt/coral.
-4. Model signature props in Blender (for example the glass block and lens, or
+3. Model signature props in Blender (for example the glass block and lens, or
    new ones), export as .glb and swap them in via `Replaceable.tsx`.
-5. Real portfolio: case-study pages for tech projects (problem, solution, result).
-6. Admin dashboard page (React) on top of the existing admin API.
-7. Email notifications for new enquiries (SMTP or a provider) in `notifier.py`.
-8. Assistant: add embeddings-based retrieval, conversation logging with consent,
+4. Real portfolio: case-study pages for tech projects (problem, solution, result).
+5. Admin dashboard page (React) on top of the existing admin API.
+6. Email notifications for new enquiries (SMTP or a provider) in `notifier.py`.
+7. Assistant: add embeddings-based retrieval, conversation logging with consent,
    and an evaluation set of real visitor questions. Optionally move the pipeline
    to LangGraph (understand -> retrieve -> respond is already split into steps).
-9. Move to Postgres with Alembic migrations before going live.
-10. SEO: pre-render pages (or move to a framework with SSR), sitemap, OG image.
-11. Analytics and a cookie-free visitor counter.
-12. Deploy (frontend static host + backend container), only after the owner approves.
+8. Move to Postgres with Alembic migrations before going live.
+9. SEO: pre-render pages (or move to a framework with SSR), sitemap, OG image.
+10. Analytics and a cookie-free visitor counter.
+11. Deploy (frontend static host + backend container), only after the owner approves.
