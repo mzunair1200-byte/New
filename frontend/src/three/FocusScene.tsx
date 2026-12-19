@@ -14,6 +14,7 @@ import { GlassCube } from './models/GlassCube';
 import { Lens } from './models/Lens';
 import { Replaceable } from './models/Replaceable';
 import { detectQuality, type Quality } from './quality';
+import { ReadySignal } from './ReadySignal';
 
 const VIEW: Record<DivisionId, { scale: number; position: [number, number, number]; rotation: [number, number, number] }> = {
   tech: { scale: 1.15, position: [0, 0, 0], rotation: [0.45, 0.7, 0] },
@@ -28,7 +29,7 @@ function AutoTurn({ children, enabled }: { children: ReactNode; enabled: boolean
   return <group ref={g}>{children}</group>;
 }
 
-export default function FocusScene({ focus, paused = false }: { focus: DivisionId; paused?: boolean }) {
+export default function FocusScene({ focus, paused = false, onReady }: { focus: DivisionId; paused?: boolean; onReady?: () => void }) {
   const [quality, setQuality] = useState<Quality>(() => detectQuality());
   const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
   const [dpr, setDpr] = useState<number | null>(null);
@@ -61,6 +62,7 @@ export default function FocusScene({ focus, paused = false }: { focus: DivisionI
             </Float>
           </AutoTurn>
         </PresentationControls>
+        <ReadySignal onReady={onReady} />
       </Suspense>
     </Canvas>
   );

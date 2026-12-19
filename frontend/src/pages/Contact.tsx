@@ -273,7 +273,7 @@ export default function Contact() {
                   </div>
                 )}
                 <div className="full btn-row" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
-                  <p className="muted" style={{ fontSize: '0.88rem', maxWidth: '40ch' }}>
+                  <p className="muted small" style={{ maxWidth: '40ch' }}>
                     We only use your details to reply to this enquiry.
                   </p>
                   <button type="submit" className="btn" disabled={status.kind === 'sending'}>
@@ -286,7 +286,7 @@ export default function Contact() {
 
           <aside className="info-card on-dark">
             <div style={{ display: 'grid', gap: 8 }}>
-              <h2 style={{ fontSize: '1.6rem' }}>Other ways to reach us</h2>
+              <h2 className="h-lead">Other ways to reach us</h2>
               <p className="muted" style={{ color: '#a3a6ad' }}>{COMPANY.responseTime}</p>
             </div>
             <ul className="info-list">

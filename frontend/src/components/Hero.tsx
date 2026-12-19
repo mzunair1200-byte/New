@@ -70,6 +70,7 @@ function ProcessStrip() {
 export function Hero() {
   const [mode, setMode] = useState<'pending' | '3d' | 'static'>('pending');
   const [quality, setQuality] = useState<Quality>('low');
+  const [ready, setReady] = useState(false);
   const section = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const [stickyRef, inView] = useInView<HTMLDivElement>('0px');
@@ -113,14 +114,16 @@ export function Hero() {
     <section ref={section} id="home" className={`hero${mode === 'static' ? ' hero--static' : ''}`} aria-label="Introduction">
       <div ref={stickyRef} className="hero-sticky">
         <div className="hero-canvas">
-          {mode === '3d' ? (
-            <SceneBoundary fallback={<Still />}>
-              <Suspense fallback={<Still />}>
-                <PortalScene progress={progress} paused={!inView} quality={quality} />
-              </Suspense>
-            </SceneBoundary>
-          ) : (
-            <Still />
+          {/* The still stays underneath; the live scene fades in over it once it has drawn (no flash). */}
+          <Still />
+          {mode === '3d' && (
+            <div className={`scene-layer${ready ? ' is-ready' : ''}`}>
+              <SceneBoundary fallback={null}>
+                <Suspense fallback={null}>
+                  <PortalScene progress={progress} paused={!inView} quality={quality} onReady={() => setReady(true)} />
+                </Suspense>
+              </SceneBoundary>
+            </div>
           )}
         </div>
         <div className="hero-shade" aria-hidden="true" />

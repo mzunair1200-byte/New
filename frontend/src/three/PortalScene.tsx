@@ -24,6 +24,7 @@ import { Suspense, useMemo, useRef, useState, type MutableRefObject } from 'reac
 import * as THREE from 'three';
 import { Dust } from './Backdrop';
 import { type Quality } from './quality';
+import { ReadySignal } from './ReadySignal';
 
 /** Where the portal sits: right of centre on wide screens, so the headline has room on the left. */
 const PORTAL = { x: 2.4, y: 3.5, r: 3.1 };
@@ -54,8 +55,10 @@ function useConcreteTexture() {
       const r = 20 + rnd() * 90;
       const shade = Math.floor(118 + rnd() * 40);
       const grad = g.createRadialGradient(x, y, 0, x, y, r);
-      grad.addColorStop(0, `rgba(${shade},${shade},${shade + 6},0.22)`);
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      // eased falloff so blotches have no hard rim
+      for (const [t, k] of [[0, 1], [0.3, 0.55], [0.55, 0.25], [0.8, 0.07], [1, 0]]) {
+        grad.addColorStop(t, `rgba(${shade},${shade},${shade + 6},${(0.22 * k).toFixed(3)})`);
+      }
       g.fillStyle = grad;
       g.fillRect(x - r, y - r, r * 2, r * 2);
     }
@@ -192,7 +195,7 @@ function Wall({ shadows }: { shadows: boolean }) {
   }, []);
   return (
     <mesh geometry={geo} position={[0, 0, WALL.z]} castShadow={shadows} receiveShadow={shadows}>
-      <meshStandardMaterial map={map} bumpMap={map} bumpScale={0.18} color="#b8b1ad" roughness={0.92} metalness={0} />
+      <meshStandardMaterial map={map} bumpMap={map} bumpScale={0.18} color="#b3b2b9" roughness={0.92} metalness={0} />
     </mesh>
   );
 }
@@ -437,7 +440,17 @@ export function PortalWorld({ quality }: { quality: Quality }) {
   );
 }
 
-export default function PortalScene({ progress, paused, quality: initial }: { progress: MutableRefObject<number>; paused: boolean; quality: Quality }) {
+export default function PortalScene({
+  progress,
+  paused,
+  quality: initial,
+  onReady,
+}: {
+  progress: MutableRefObject<number>;
+  paused: boolean;
+  quality: Quality;
+  onReady?: () => void;
+}) {
   const [quality, setQuality] = useState<Quality>(initial);
   const high = quality === 'high';
   const [dpr, setDpr] = useState<number | null>(null);
@@ -457,6 +470,7 @@ export default function PortalScene({ progress, paused, quality: initial }: { pr
       />
       <Suspense fallback={null}>
         <PortalWorld quality={quality} />
+        <ReadySignal onReady={onReady} />
       </Suspense>
       <CameraRig progress={progress} parallax={high} />
     </Canvas>

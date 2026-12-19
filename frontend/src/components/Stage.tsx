@@ -25,6 +25,7 @@ class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode
 export function Stage({ focus, className = 'stage' }: { focus: DivisionId; className?: string }) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const [can3D, setCan3D] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     setCan3D(hasWebGL() && !prefersReducedMotion());
@@ -38,14 +39,16 @@ export function Stage({ focus, className = 'stage' }: { focus: DivisionId; class
 
   return (
     <div ref={ref} className={className}>
-      {can3D ? (
-        <SceneBoundary fallback={fallback}>
-          <Suspense fallback={fallback}>
-            <FocusScene focus={focus} paused={!inView} />
-          </Suspense>
-        </SceneBoundary>
-      ) : (
-        fallback
+      {/* The still stays underneath; the live scene fades in over it once it has drawn (no flash). */}
+      {fallback}
+      {can3D && (
+        <div className={`scene-layer${ready ? ' is-ready' : ''}`}>
+          <SceneBoundary fallback={null}>
+            <Suspense fallback={null}>
+              <FocusScene focus={focus} paused={!inView} onReady={() => setReady(true)} />
+            </Suspense>
+          </SceneBoundary>
+        </div>
       )}
     </div>
   );
