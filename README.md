@@ -16,7 +16,7 @@ content and turns interest into a quote request.
 
 | Part | Tech |
 | --- | --- |
-| Frontend | React 19, TypeScript, Vite, React Three Fiber + drei + postprocessing (scroll-driven 3D story), Lenis smooth scroll |
+| Frontend | React 19, TypeScript, Vite, React Three Fiber + drei + postprocessing (3D portal hero, glass models), Lenis smooth scroll |
 | Backend | FastAPI, SQLAlchemy 2 (SQLite to start), Pydantic v2 |
 | AI assistant | Groq (OpenAI-compatible API, streamed over SSE), TF-IDF retrieval over the site content, offline fallback |
 | Tests | Vitest + Testing Library (frontend), pytest (backend), GitHub Actions CI |

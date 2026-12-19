@@ -33,7 +33,7 @@ frontend/                React 19 + TypeScript + Vite
     Backdrop.tsx         Giant 3D serif words, soft glows, dust
     Effects.tsx, quality.ts  Bloom/vignette, high/low quality tiers
   src/components/        Header (section nav), Hero (pinned portal hero), SectionLink, Stage (division 3D + fallback), ChatWidget, Blocks
-  src/pages/             Home, Division (tech/media/events), Work, Packages, About, Contact, NotFound
+  src/pages/             Home, Division (tech/media), Work, Packages, About, Contact, NotFound
   src/styles/global.css  Design tokens and all styles
   src/test/              Vitest smoke tests
 backend/                 FastAPI
@@ -105,7 +105,7 @@ pytest
 - **Content changes go in `content/company.json`**, never hard-coded in components.
 - Unknown values use the marker `__PLACEHOLDER__` (or `nameIsPlaceholder: true`).
   The UI shows them with a dashed yellow outline (`.ph`) so they are easy to spot.
-- 3D must stay optional: `Story` and `Stage` show SVG fallbacks when WebGL is missing,
+- 3D must stay optional: `Hero` and `Stage` show still renders when WebGL is missing,
   motion is reduced, or the scene errors. Rendering pauses off screen.
 - Keep all three.js/drei imports inside `src/three/` (lazy-loaded). Importing drei
   from a normal component pulls the whole 3D bundle into the first page load.
@@ -168,20 +168,25 @@ pytest
   with a 3D portal hero, after a reference reel the owner liked. Tests: 18
   frontend, 21 backend.
 
+- **2026-12-19**: Pull request #1 (rounds 3 and 4) merged into main. Docs
+  tidied to match: Tech and Media only, dusk glass look, portal hero.
+
 ## Next goals (website)
 
 1. Fill in the placeholders above, starting with the name and contact details.
-2. Check every page in a real browser (desktop and phone): the scroll story's
-   camera framing, text readability over the 3D, and frame rate on low-end Android.
-3. Model the three hero objects in Blender (laptop, camera, mirror ball or other
-   signature props), export as .glb and swap them in via `Replaceable.tsx`.
-4. Real portfolio: case-study pages for tech projects (problem, solution, result).
-5. Admin dashboard page (React) on top of the existing admin API.
-6. Email notifications for new enquiries (SMTP or a provider) in `notifier.py`.
-7. Assistant: add embeddings-based retrieval, conversation logging with consent,
+2. Check every page in a real browser (desktop and phone): the portal hero's
+   camera walk, text readability over the 3D, and frame rate on low-end Android.
+3. Re-render the division stills (`public/renders/{tech,media,both}.webp`) in the
+   lavender/peach colours; they still use the old cobalt/coral.
+4. Model signature props in Blender (for example the glass block and lens, or
+   new ones), export as .glb and swap them in via `Replaceable.tsx`.
+5. Real portfolio: case-study pages for tech projects (problem, solution, result).
+6. Admin dashboard page (React) on top of the existing admin API.
+7. Email notifications for new enquiries (SMTP or a provider) in `notifier.py`.
+8. Assistant: add embeddings-based retrieval, conversation logging with consent,
    and an evaluation set of real visitor questions. Optionally move the pipeline
    to LangGraph (understand -> retrieve -> respond is already split into steps).
-8. Move to Postgres with Alembic migrations before going live.
-9. SEO: pre-render pages (or move to a framework with SSR), sitemap, OG image.
-10. Analytics and a cookie-free visitor counter.
-11. Deploy (frontend static host + backend container), only after the owner approves.
+9. Move to Postgres with Alembic migrations before going live.
+10. SEO: pre-render pages (or move to a framework with SSR), sitemap, OG image.
+11. Analytics and a cookie-free visitor counter.
+12. Deploy (frontend static host + backend container), only after the owner approves.
