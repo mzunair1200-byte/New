@@ -1,12 +1,12 @@
 /**
  * The landing page's scroll story: a full-screen 3D studio that stays pinned
- * while the visitor scrolls through five chapters (intro, Tech, Media,
- * Events, together). Text panels fade in and out over the scene.
+ * while the visitor scrolls through four chapters (intro, Tech, Media,
+ * together). Text panels fade in and out over the scene.
  *
  * Without WebGL, or with reduced motion, it renders a static version of the
  * same chapters, so nobody misses the content.
  */
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, Fragment, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { CONTENT, DIVISIONS, getDivision, type DivisionId } from '../lib/content';
 import { useInView } from '../lib/hooks';
 import { Link } from '../lib/router';
@@ -19,11 +19,10 @@ const StoryScene = lazy(() => import('../three/StoryScene'));
 
 /** When each chapter is visible, as scroll progress: [fade in start, end, fade out start, end]. */
 const WINDOWS: [number, number, number, number][] = [
-  [-1, -1, 0.1, 0.16],
-  [0.18, 0.23, 0.36, 0.41],
-  [0.43, 0.48, 0.57, 0.62],
-  [0.63, 0.68, 0.79, 0.84],
-  [0.86, 0.91, 2, 2],
+  [-1, -1, 0.09, 0.15],
+  [0.22, 0.27, 0.44, 0.49],
+  [0.53, 0.58, 0.72, 0.77],
+  [0.84, 0.89, 2, 2],
 ];
 
 const smooth = (a: number, b: number, x: number) => {
@@ -41,23 +40,40 @@ class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode
   }
 }
 
+const HEADLINE = 'Websites, apps and content people';
+const HEADLINE_ACCENT = 'stop for.';
+
 function HeroCopy() {
+  // Split into words so each one can rise in on its own (see .chapter--hero h1 .w).
+  const words = [
+    ...HEADLINE.split(' ').map((text) => ({ text, accent: false })),
+    ...HEADLINE_ACCENT.split(' ').map((text) => ({ text, accent: true })),
+  ];
   return (
     <>
       <span className="kicker">{CONTENT.company.tagline}</span>
-      <h1>
-        One team for the <span className="serif">website, the shoot</span> and the event.
+      <h1 aria-label={`${HEADLINE} ${HEADLINE_ACCENT}`}>
+        {words.map((w, i) => (
+          <Fragment key={i}>
+            <span className={`w${w.accent ? ' serif' : ''}`} aria-hidden="true" style={{ ['--i' as string]: i }}>
+              <span>{w.text}</span>
+            </span>{' '}
+          </Fragment>
+        ))}
       </h1>
-      <p className="lead">
-        We build software, capture photo and video, and run events. Hire one division, or bring us the whole project.
-      </p>
-      <div className="btn-row">
-        <Link to="/contact" className="btn btn--light">
-          {CONTENT.cta.label} <Arrow />
-        </Link>
-        <Link to="/work" className="btn btn--ghost">
-          See our work
-        </Link>
+      <div className="hero-side">
+        <p className="lead">
+          We build the product and shoot the story, so your brand looks as good as it works. One team, from first call
+          to launch.
+        </p>
+        <div className="btn-row">
+          <Link to="/contact" className="btn btn--light">
+            {CONTENT.cta.label} <Arrow />
+          </Link>
+          <Link to="/work" className="btn btn--ghost">
+            See our work
+          </Link>
+        </div>
       </div>
     </>
   );
@@ -92,7 +108,7 @@ function OutroCopy() {
       <h2>
         Better <span className="serif">together.</span>
       </h2>
-      <p className="lead">One plan, one team and one point of contact, from the first call to the last guest.</p>
+      <p className="lead">Your site and your content, made by one team, so they look and feel like one brand.</p>
       <div className="btn-row" style={{ justifyContent: 'center' }}>
         <Link to="/contact" className="btn btn--light">
           {CONTENT.cta.label} <Arrow />
@@ -164,7 +180,7 @@ export function Story() {
       });
       el.style.setProperty('--p', p.toFixed(4));
       if (rail.current) {
-        const active = p < 0.17 ? -1 : p < 0.42 ? 0 : p < 0.625 ? 1 : p < 0.85 ? 2 : 3;
+        const active = p < 0.18 ? -1 : p < 0.5 ? 0 : p < 0.8 ? 1 : 2;
         rail.current.dataset.active = String(active);
         rail.current.style.setProperty('--p', String(p));
       }
@@ -224,10 +240,6 @@ export function Story() {
             </span>
           ))}
           <i />
-        </div>
-        <div className="story-hint" aria-hidden="true">
-          <span />
-          Scroll to explore
         </div>
       </div>
     </section>

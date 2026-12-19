@@ -5,9 +5,9 @@ first, and **update the progress log and next goals at the end of every session*
 
 ## What this is
 
-The public website for a company with three divisions: **Tech** (websites, apps,
-AI integration, automation), **Media** (photo, video, editing) and **Events**
-(decor, planning, event management). Goal of the site: build trust and turn
+The public website for a digital agency with two sides: **Tech** (websites, apps,
+AI integration, automation) and **Media** (photo, video, editing). An Events
+division was dropped on 2026-12-19 ("for now"); its content is in git history. Goal of the site: build trust and turn
 visitors into enquiries. One primary call to action everywhere:
 **Book a free consultation** (goes to `/contact`).
 
@@ -25,11 +25,13 @@ frontend/                React 19 + TypeScript + Vite
   src/lib/assistantLocal.ts  In-browser assistant fallback (same logic as the backend fallback)
   src/lib/scroll.ts      Lenis smooth scrolling + scrollToTop
   src/three/             All 3D code (lazy-loaded, separate "three" chunk)
-    models/              Hand-built PBR models: Laptop (Tech), Camera (Media), MirrorBall (Events)
+    models/              Hand-built glass objects: GlassCube (Tech), Lens (Media)
     models/Replaceable.tsx  Drop-in swap for a real .glb model (see public/models/README.md)
-    StoryScene.tsx       Scroll-driven landing scene (camera stops, model animations, reflective floor)
-    FocusScene.tsx       One model on a division page (drag to rotate on desktop)
-    Studio.tsx, Effects.tsx, quality.ts  HDRI lighting, bloom/vignette, high/low quality tiers
+    StoryScene.tsx       Scroll-driven landing scene (camera stops, object animations, giant refracted words)
+    FocusScene.tsx       One object on a division page (drag to rotate on desktop)
+    Glass.tsx            Glass material (transmission) + Lightformer "photo studio" lighting
+    Backdrop.tsx         Giant 3D serif words, soft glows, dust
+    Effects.tsx, quality.ts  Bloom/vignette, high/low quality tiers
   src/components/        Header, Footer, Story (pinned scroll story), Stage (division 3D + fallback), ChatWidget, Blocks
   src/pages/             Home, Division (tech/media/events), Work, Packages, About, Contact, NotFound
   src/styles/global.css  Design tokens and all styles
@@ -64,29 +66,32 @@ pytest
   light sections: white `#ffffff`, paper `#f3f2ee`, ink bands `#0b0c0f`.
   Inspired by the dark, cinematic heroes of agency sites (realistic objects,
   studio light, bloom) and the clean editorial type of others.
-- One colour per division, used for dots, accents, lights and the models:
-  Tech `#3157ff` (cobalt), Media `#ff5b3a` (coral), Events `#f5b400` (saffron).
-  Text on saffron is ink, never white.
+- One colour per side, used for dots, accents, lights and the 3D glows:
+  Tech `#3157ff` (cobalt), Media `#ff5b3a` (coral).
 - Type: Inter Tight (headlines, tight tracking) + Inter (body) + Instrument
   Serif italic for one or two accent words per headline (`<span className="serif">`).
-- Shape language: square = Tech, circle/lens = Media, arch/ring = Events
-  (logo, fallback art, cards).
+- Shape language: square = Tech, circle/lens = Media; the logo overlaps them.
+- Headlines: two-tone (grey lead-in + ink point, `.two-tone`), buttons are
+  pills with a round arrow chip, hero headline words rise in on load.
 - All tokens live at the top of `frontend/src/styles/global.css`.
 
 ## 3D (how it works)
 
-- **Models**: built in code with physically based materials, lit by a small
-  CC0 studio HDRI (`public/hdri/studio.exr`). No downloads besides the 108 KB HDRI.
-- **Scroll story** (`Story.tsx` + `StoryScene.tsx`): a 520vh section with a sticky
-  canvas. Scroll progress 0..1 picks camera "stops" (intro, Tech, Media, Events,
-  together); the camera eases between them. Laptop lid opens, lens focus ring
-  turns, stage lights rise on the mirror ball. Text panels fade per chapter.
-  Framing adapts to the screen: subject on the right on wide screens, on top on phones.
-- **Quality tiers** (`quality.ts`): "high" adds bloom/vignette/grain, a reflective
-  floor and denser mirror tiles; "low" (phones, weak GPUs) skips them.
-  `PerformanceMonitor` drops to "low" if the frame rate falls.
-- **Fallbacks**: no WebGL or reduced motion shows a static version with SVG art.
-  A scene crash is caught by an error boundary and shows the same fallback.
+- **Objects**: a glass block with 27 glowing data cubes (Tech) and a camera
+  lens with a warm light behind it (Media), built in code. Realism comes from
+  refraction (drei `MeshTransmissionMaterial` on "high", physical transmission
+  on "low") and Lightformer softboxes, not from downloaded files.
+- **Giant words** "Tech" and "Media" are real 3D text (Instrument Serif italic,
+  `public/fonts/`), so the glass bends them.
+- **Scroll story** (`Story.tsx` + `StoryScene.tsx`): a 440vh section with a sticky
+  canvas, four chapters (intro, Tech, Media, together). Data cubes snap into a
+  grid, the focus ring turns, then the two objects drift together like the logo.
+- **Still renders** of the objects (`public/renders/*.webp`) are used on the
+  division cards, the "Better together" section, the CTA band, and as the
+  no-WebGL fallback. Re-render them if the objects change.
+- **Quality tiers** (`quality.ts`): "high" adds bloom/vignette, dust and the
+  heavier glass; "low" (phones, weak GPUs) skips them. `PerformanceMonitor` drops to "low".
+- **Fallbacks**: no WebGL or reduced motion shows the still renders.
 - **Real models**: export from Blender as .glb, compress with gltf-transform
   (meshopt + WebP), put in `public/models/`, register in `Replaceable.tsx`.
   Record the source and licence in `CREDITS.md`.
@@ -142,6 +147,15 @@ pytest
   Drop-in .glb support for Blender models. 3D model tests via the R3F test
   renderer (19 frontend tests). Still not checked in a real browser (none
   available in that session); framing was checked numerically.
+
+- **2026-12-19 (round 3)**: Events dropped; repositioned as a digital agency
+  (Tech + Media) in content, nav, pages, assistant prompt and tests. New hero:
+  glass block and lens in a dark studio refracting giant serif words, studio
+  softbox lighting, words-rise headline. Landing page redesigned: two-row
+  marquee, scroll-lit statement, big division cards with still renders,
+  "Better together" with combos, wide featured work, big-numeral steps,
+  closing CTA "Let's make something people stop for". Checked in headless
+  Chromium (SwiftShader) at 1440x900 and 390x844. Tests: 17 frontend, 21 backend.
 
 ## Next goals (website)
 

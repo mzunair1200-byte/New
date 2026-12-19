@@ -4,19 +4,17 @@ Everything below allows commercial use.
 
 ## 3D
 
-- **Models** (laptop, camera, mirror ball): built in code for this project
-  (`frontend/src/three/models/`). Owned by the company.
-- **Studio HDRI** (`frontend/public/hdri/studio.exr`): from the
-  [`@pmndrs/assets`](https://github.com/pmndrs/assets) package, which
-  repackages HDRIs from [Poly Haven](https://polyhaven.com). Licence: CC0 1.0
-  (public domain).
+- **Objects** (glass block, lens): built in code for this project
+  (`frontend/src/three/models/`). Owned by the company. The still renders in
+  `frontend/public/renders/` are made from them.
 
 ## Fonts
 
 - Inter and Inter Tight by Rasmus Andersson: SIL Open Font License 1.1
 - Instrument Serif by Instrument: SIL Open Font License 1.1
 
-All three are self-hosted through Fontsource.
+All three are self-hosted through Fontsource. A copy of Instrument Serif
+Italic (`frontend/public/fonts/`) is used for the 3D words.
 
 ## Libraries
 

@@ -11,21 +11,20 @@ export default function Division({ id }: { id: DivisionId }) {
   useReveal([id]);
   const work = CONTENT.work.filter((w) => w.division === id).slice(0, 3);
   const packages = CONTENT.packages.filter((p) => p.divisions.includes(id));
-  const onColor = id === 'events' ? '' : 'on-dark';
 
   return (
     <>
-      <section className={`division-hero ${onColor}`} data-division={id} style={{ background: d.color }}>
+      <section className="division-hero on-dark" data-division={id} style={{ background: d.color }}>
         <div className="container grid">
           <div className="copy">
             <span className="kicker">{d.name}</span>
             <h1>{d.headline}</h1>
             <p className="lead">{d.intro}</p>
             <div className="btn-row">
-              <Link to={`/contact?service=${id}`} className={id === 'events' ? 'btn' : 'btn btn--light'}>
+              <Link to={`/contact?service=${id}`} className="btn btn--light">
                 {d.pricing === 'quote' ? 'Get a free quote' : CONTENT.cta.label} <Arrow />
               </Link>
-              <Link to={`/work?filter=${id}`} className="btn btn--ghost" style={id === 'events' ? { borderColor: 'rgb(11 12 15 / 0.25)' } : { borderColor: 'rgb(255 255 255 / 0.35)' }}>
+              <Link to={`/work?filter=${id}`} className="btn btn--ghost" style={{ borderColor: 'rgb(255 255 255 / 0.35)' }}>
                 See {d.name.toLowerCase()} work
               </Link>
             </div>
@@ -130,7 +129,7 @@ export default function Division({ id }: { id: DivisionId }) {
         </div>
       </section>
 
-      <CtaBand title={`Let's talk about your ${id === 'tech' ? 'project' : id === 'media' ? 'shoot' : 'event'}.`} />
+      <CtaBand title={`Let's talk about your ${id === 'tech' ? 'project' : 'shoot'}.`} />
     </>
   );
 }

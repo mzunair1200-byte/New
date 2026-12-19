@@ -6,7 +6,7 @@
  */
 import raw from '../../../content/company.json';
 
-export type DivisionId = 'tech' | 'media' | 'events';
+export type DivisionId = 'tech' | 'media';
 
 export interface Service {
   title: string;
@@ -55,6 +55,7 @@ export interface Content {
     nameIsPlaceholder: boolean;
     tagline: string;
     description: string;
+    statement: string;
     location: string;
     email: string;
     whatsapp: string;

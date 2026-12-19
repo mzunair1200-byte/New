@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 /** Description used by the Claude artifact preview (only injected into the preview build). */
 const PREVIEW_SEARCH =
-  'Preview of a light, modern agency website for a company with three divisions: tech, media and events. ' +
+  'Preview of a modern website for a digital agency with two sides: tech and media. ' +
   'Visitors browse division pages with a 3D hero, a filterable portfolio, packages and a contact form, and can ask an AI chat assistant. ' +
   'Studio or digital agency style site.';
 
@@ -20,7 +20,7 @@ function previewMeta(enabled: boolean): Plugin {
 }
 
 /** Routes that get their own index.html, so any static host can serve deep links. */
-const ROUTES = ['tech', 'media', 'events', 'work', 'packages', 'about', 'contact'];
+const ROUTES = ['tech', 'media', 'work', 'packages', 'about', 'contact'];
 
 /**
  * After a normal (path-routed) build, copy index.html into every route folder

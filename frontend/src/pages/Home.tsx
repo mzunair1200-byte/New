@@ -1,12 +1,54 @@
-import { DivisionArt } from '../components/Art';
-import { Chip, CtaBand, Faq, PackageCard, TechQuote, WorkCard } from '../components/Blocks';
+import { CtaBand, Faq, PackageCard, TechQuote, WorkCard } from '../components/Blocks';
 import { Arrow } from '../components/Icons';
 import { Story } from '../components/Story';
 import { COMPANY, CONTENT, DIVISIONS } from '../lib/content';
-import { useReveal, useTitle } from '../lib/hooks';
+import { useReveal, useScrollWords, useTitle } from '../lib/hooks';
 import { Link } from '../lib/router';
+import { asset } from '../three/quality';
 
-const MARQUEE = DIVISIONS.flatMap((d) => d.services.map((s) => ({ label: s.title, color: d.color })));
+/** Every service name, alternating Tech and Media, for the moving band under the hero. */
+const SERVICES = DIVISIONS.flatMap((d) => d.services.map((s) => ({ label: s.title, id: d.id, color: d.color })));
+
+function Marquee() {
+  // Two rows moving in opposite directions; the second row is outlined.
+  const row = [...SERVICES, ...SERVICES];
+  return (
+    <div className="mq" aria-hidden="true">
+      {[0, 1].map((r) => (
+        <div className={`mq-row${r ? ' mq-row--rev' : ''}`} key={r}>
+          <div className="mq-track">
+            {[...row, ...row].map((s, i) => (
+              <span className={`mq-item${i % 2 ? ' serif' : ''}`} key={i}>
+                {s.label}
+                <i className={`mq-mark mq-mark--${s.id}`} style={{ background: s.color }} />
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A big statement whose words light up one by one as you scroll past. */
+function Statement() {
+  const ref = useScrollWords<HTMLParagraphElement>();
+  const words = COMPANY.statement.split(' ');
+  return (
+    <section className="section statement-section">
+      <div className="container">
+        <span className="kicker">Who we are</span>
+        <p ref={ref} className="statement" aria-label={COMPANY.statement}>
+          {words.map((w, i) => (
+            <span key={i} aria-hidden="true">
+              {w}{' '}
+            </span>
+          ))}
+        </p>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   useTitle(`${COMPANY.name} | ${COMPANY.tagline}`);
@@ -16,49 +58,43 @@ export default function Home() {
   return (
     <>
       <Story />
+      <Marquee />
+      <Statement />
 
-      <div className="marquee marquee--dark" aria-hidden="true">
-        <div className="marquee-track">
-          {[...MARQUEE, ...MARQUEE].map((m, i) => (
-            <span className="marquee-item" key={i}>
-              <span className="nav-dot" style={{ background: m.color }} />
-              {m.label}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <section className="section">
+      <section className="section section--tight-top">
         <div className="container">
           <div className="section-head section-head--split reveal">
-            <div style={{ display: 'grid', gap: 18 }}>
-              <span className="kicker">What we do</span>
-              <h2>
-                Three crafts that work better <span className="serif">side by side.</span>
-              </h2>
-            </div>
+            <h2 className="two-tone">
+              <span>What we do.</span> Two crafts, <span className="serif">one team.</span>
+            </h2>
             <p className="lead">
-              Each division has its own specialists and its own process. Together they cover everything a brand,
-              a business or a big day needs.
+              Each side has its own specialists and its own process. Together they cover everything a brand needs
+              to look good and work well online.
             </p>
           </div>
-          <div className="grid-3">
-            {DIVISIONS.map((d) => (
-              <Link key={d.id} to={`/${d.id}`} className="division-card reveal" data-division={d.id}>
-                <div className="field" style={{ background: d.color }}>
-                  <h3>{d.name}</h3>
-                  <DivisionArt id={d.id} className="art" />
+          <div className="dcards">
+            {DIVISIONS.map((d, i) => (
+              <Link key={d.id} to={`/${d.id}`} className="dcard reveal" data-division={d.id} style={{ ['--c' as string]: d.color }}>
+                <div className="dcard-media">
+                  <img src={asset(`renders/${d.id}.webp`)} alt="" loading="lazy" width={960} height={800} />
                 </div>
-                <div className="body">
-                  <p>{d.short}</p>
-                  <ul className="check-list">
+                <div className="dcard-body">
+                  <div className="dcard-top">
+                    <span className="dcard-index">0{i + 1}</span>
+                    <span className="arrow-chip" aria-hidden="true">
+                      <Arrow size={18} />
+                    </span>
+                  </div>
+                  <h3>
+                    {d.name}
+                    <span className="serif">.</span>
+                  </h3>
+                  <p className="dcard-short">{d.short}</p>
+                  <ul className="dcard-list">
                     {d.services.map((s) => (
                       <li key={s.title}>{s.title}</li>
                     ))}
                   </ul>
-                  <span className="text-link">
-                    Explore {d.name} <Arrow size={16} />
-                  </span>
                 </div>
               </Link>
             ))}
@@ -66,52 +102,51 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--ink">
+      <section className="section section--ink together">
         <div className="container">
-          <div className="section-head section-head--split reveal">
-            <div style={{ display: 'grid', gap: 18 }}>
+          <div className="together-grid">
+            <div className="together-copy reveal">
               <span className="kicker">Better together</span>
               <h2>
-                One plan, one team, <span className="serif">no hand-offs</span> between vendors.
+                One plan, one team, <span className="serif">no hand-offs.</span>
               </h2>
+              <p className="lead">
+                Most projects need both. Because our developers and our camera team sit together, your site and your
+                content are planned as one thing, not stitched together at the end.
+              </p>
+              <Link to="/contact?service=combo" className="btn btn--light">
+                {CONTENT.cta.label} <Arrow />
+              </Link>
             </div>
-            <p className="lead">
-              Most projects need more than one skill. Because ours sit in the same team, the details never fall
-              between three different companies.
-            </p>
+            <div className="together-art reveal">
+              <img src={asset('renders/both.webp')} alt="" loading="lazy" width={1120} height={800} />
+            </div>
           </div>
-          <div className="combo-list">
-            {CONTENT.combos.map((c) => (
-              <div className="combo reveal" key={c.title}>
+          <ol className="combo-list">
+            {CONTENT.combos.map((c, i) => (
+              <li className="combo reveal" key={c.title}>
+                <span className="combo-index">0{i + 1}</span>
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
-                <div className="chips">
-                  {c.divisions.map((id) => (
-                    <Chip key={id} id={id} />
-                  ))}
-                </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
           <div className="section-head section-head--split reveal">
-            <div style={{ display: 'grid', gap: 18 }}>
-              <span className="kicker">Selected work</span>
-              <h2>
-                Recent projects across <span className="serif">all three</span> divisions.
-              </h2>
-            </div>
+            <h2 className="two-tone">
+              <span>Selected work.</span> Recent projects from <span className="serif">both sides.</span>
+            </h2>
             <div>
               <Link to="/work" className="text-link">
                 View all work <Arrow size={16} />
               </Link>
             </div>
           </div>
-          <div className="work-grid">
+          <div className="work-grid work-grid--feature">
             {featured.map((w, i) => (
               <WorkCard key={w.title} item={w} index={i} />
             ))}
@@ -122,12 +157,11 @@ export default function Home() {
       <section className="section section--paper">
         <div className="container">
           <div className="section-head reveal">
-            <span className="kicker">How it works</span>
-            <h2>
-              From first call to <span className="serif">finished work</span> in four steps.
+            <h2 className="two-tone">
+              <span>How it works.</span> From first call to <span className="serif">finished work.</span>
             </h2>
           </div>
-          <ol className="steps">
+          <ol className="steps steps--big">
             {CONTENT.process.map((p) => (
               <li key={p.title} className="reveal">
                 <h3>{p.title}</h3>
@@ -141,10 +175,9 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <div className="section-head section-head--split reveal">
-            <div style={{ display: 'grid', gap: 18 }}>
-              <span className="kicker">Packages</span>
-              <h2>Clear starting prices for media and events.</h2>
-            </div>
+            <h2 className="two-tone">
+              <span>Packages.</span> Clear starting prices for <span className="serif">media.</span>
+            </h2>
             <p className="lead">Every package can be adjusted. Tech projects get a fixed quote after a free call.</p>
           </div>
           <div className="grid-3">

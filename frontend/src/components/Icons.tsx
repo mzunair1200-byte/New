@@ -29,7 +29,7 @@ export const Spark = ({ size = 20 }: P) => (
 /** Icons for services, keyed loosely by service title. */
 export function ServiceIcon({ title, color }: { title: string; color: string }) {
   const t = title.toLowerCase();
-  const strokeColor = color.toLowerCase() === '#f5b400' ? '#0b0c0f' : '#fff';
+  const strokeColor = '#fff';
   const stroke = { fill: 'none', stroke: strokeColor, strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   let path = <circle cx="12" cy="12" r="5" {...stroke} />;
   if (t.includes('website')) path = <><rect x="3.5" y="5" width="17" height="14" rx="2.5" {...stroke} /><path d="M3.5 9h17" {...stroke} /></>;

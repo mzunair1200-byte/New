@@ -41,7 +41,7 @@ function validate(v: EnquiryPayload): Record<string, string> {
 }
 
 function summary(v: EnquiryPayload): string {
-  const service = DIVISIONS.find((d) => d.id === v.service)?.name ?? (v.service === 'combo' ? 'More than one division' : v.service);
+  const service = DIVISIONS.find((d) => d.id === v.service)?.name ?? (v.service === 'combo' ? 'Tech and media together' : v.service);
   return [
     `Hi, I'm ${v.name}.`,
     `Service: ${service}${v.package ? ` (${v.package})` : ''}`,
@@ -63,7 +63,7 @@ export default function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
 
-  // Pre-fill from links like /contact?service=media&package=Event%20Story or from the assistant.
+  // Pre-fill from links like /contact?service=media&package=Brand%20Content or from the assistant.
   useEffect(() => {
     setValues((v) => ({
       ...v,
@@ -153,7 +153,7 @@ export default function Contact() {
         <div className="container inner">
           <span className="kicker">Contact</span>
           <h1>Tell us what you are planning.</h1>
-          <p className="lead">A website, a shoot, an event, or all three. Send a few details and we'll come back with ideas and a clear price. {COMPANY.responseTime}</p>
+          <p className="lead">A website, an app, a shoot, or all of it. Send a few details and we'll come back with ideas and a clear price. {COMPANY.responseTime}</p>
         </div>
       </section>
 
@@ -213,7 +213,7 @@ export default function Contact() {
                         {d.name}: {d.short}
                       </option>
                     ))}
-                    <option value="combo">More than one division</option>
+                    <option value="combo">Tech and media together</option>
                   </select>
                   {err('service')}
                 </label>
@@ -241,7 +241,7 @@ export default function Contact() {
                   </label>
                 )}
                 <label className="field-label">
-                  {values.service === 'tech' ? 'Ideal launch date' : 'Event or shoot date'} <span className="opt">(optional)</span>
+                  {values.service === 'tech' ? 'Ideal launch date' : 'Shoot date'} <span className="opt">(optional)</span>
                   <input {...field('event_date')} type="date" />
                 </label>
                 <label className={`field-label${values.service === 'tech' ? '' : ' full'}`}>
@@ -255,7 +255,7 @@ export default function Contact() {
                 </label>
                 <label className="field-label full">
                   What do you need?
-                  <textarea {...field('message')} rows={5} placeholder="A few lines about the project, the event or the shoot." />
+                  <textarea {...field('message')} rows={5} placeholder="A few lines about the project or the shoot." />
                   {err('message')}
                 </label>
                 <div className="honeypot" aria-hidden="true">

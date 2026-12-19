@@ -14,7 +14,7 @@ export default function Packages() {
         <div className="container inner">
           <span className="kicker">Packages</span>
           <h1>Simple packages. Honest prices.</h1>
-          <p className="lead">Media and events come in fixed bundles you can adjust. Software is different for everyone, so tech projects get a fixed quote after a free call.</p>
+          <p className="lead">Media comes in fixed bundles you can adjust. Software is different for everyone, so tech projects get a fixed quote after a free call.</p>
         </div>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>

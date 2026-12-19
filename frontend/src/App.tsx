@@ -23,7 +23,6 @@ function Page() {
       return <Home />;
     case 'tech':
     case 'media':
-    case 'events':
       return <Division key={page} id={page} />;
     case 'work':
       return <Work />;

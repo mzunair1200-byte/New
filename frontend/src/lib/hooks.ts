@@ -45,3 +45,44 @@ export function useTitle(title: string) {
     document.title = title;
   }, [title]);
 }
+
+/**
+ * Lights up the words of a paragraph one by one as it scrolls through the
+ * screen. Each word is a <span>; we add `is-lit` to the first N of them,
+ * where N follows how far the paragraph has travelled. Direct DOM updates,
+ * so scrolling never re-renders React.
+ */
+export function useScrollWords<T extends HTMLElement>() {
+  const ref = useRef<T | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const words = Array.from(el.children) as HTMLElement[];
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      words.forEach((w) => w.classList.add('is-lit'));
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 when the top enters the lower part of the screen, 1 when the bottom passes the middle.
+      const p = Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (r.height + vh * 0.38)));
+      const lit = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  return ref;
+}

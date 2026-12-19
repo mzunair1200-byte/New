@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
-Service = Literal["tech", "media", "events", "combo"]
+Service = Literal["tech", "media", "combo"]
 Status = Literal["new", "contacted", "won", "lost", "spam"]
 
 

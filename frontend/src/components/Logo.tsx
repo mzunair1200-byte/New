@@ -1,13 +1,20 @@
+import { useId } from 'react';
 import { COMPANY } from '../lib/content';
 
-/** The logo mark: one shape per division (square = Tech, circle = Media, arch = Events). */
+/** The logo mark: one shape per division (square = Tech, circle = Media), overlapping like the two teams. */
 export function LogoMark({ size = 30, ring = 'currentColor' }: { size?: number; ring?: string }) {
+  const clip = `lm-${useId().replace(/:/g, '')}`;
   return (
     <svg className="logo-mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <rect x="2" y="2" width="16" height="16" rx="4.5" fill="#3157ff" />
-      <circle cx="30" cy="10" r="8" fill="#ff5b3a" />
-      <path d="M2 34a8 8 0 0 1 16 0z" fill="#f5b400" />
-      <rect x="22" y="22" width="16" height="16" rx="8" fill="none" stroke={ring} strokeWidth="3.2" />
+      <defs>
+        <clipPath id={clip}>
+          <rect x="2" y="2" width="22" height="22" rx="6" />
+        </clipPath>
+      </defs>
+      <rect x="2" y="2" width="22" height="22" rx="6" fill="#3157ff" />
+      <circle cx="26" cy="26" r="12" fill="#ff5b3a" />
+      {/* Where the two shapes overlap: the part both teams share. */}
+      <circle cx="26" cy="26" r="12" fill={ring} clipPath={`url(#${clip})`} />
     </svg>
   );
 }

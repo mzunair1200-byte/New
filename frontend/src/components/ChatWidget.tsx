@@ -13,7 +13,7 @@ import { COMPANY, getDivision, type DivisionId } from '../lib/content';
 import { useRouter } from '../lib/router';
 import { Close, Send, Spark } from './Icons';
 
-const SUGGESTIONS = ['What do you offer?', 'Event packages', 'I need a website', 'Do you cover weddings?'];
+const SUGGESTIONS = ['What do you offer?', 'Media packages', 'I need a website', 'Can you add AI to my business?'];
 const WELCOME = `Hi! I'm the ${COMPANY.nameIsPlaceholder ? 'team' : COMPANY.name} assistant. Ask me about our tech, media and event services, packages or how we work.`;
 const MAX_HISTORY = 10;
 
@@ -116,7 +116,7 @@ export function ChatWidget() {
         <span className="pulse" aria-hidden="true">
           <Spark size={20} />
         </span>
-        <span>
+        <span className="chat-launcher-label">
           Ask our AI<span className="label-long"> assistant</span>
         </span>
       </button>

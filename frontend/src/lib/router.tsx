@@ -11,9 +11,9 @@
 import { scrollToTop } from './scroll';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type AnchorHTMLAttributes, type ReactNode } from 'react';
 
-export type PageId = 'home' | 'tech' | 'media' | 'events' | 'work' | 'packages' | 'about' | 'contact' | 'notfound';
+export type PageId = 'home' | 'tech' | 'media' | 'work' | 'packages' | 'about' | 'contact' | 'notfound';
 
-const PAGES: PageId[] = ['tech', 'media', 'events', 'work', 'packages', 'about', 'contact'];
+const PAGES: PageId[] = ['tech', 'media', 'work', 'packages', 'about', 'contact'];
 const MODE = import.meta.env.VITE_ROUTER === 'hash' ? 'hash' : 'path';
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 

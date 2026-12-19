@@ -28,13 +28,12 @@ afterEach(() => {
 });
 
 const ROUTES: [string, RegExp][] = [
-  ['/', /One team for the/],
+  ['/', /Websites, apps and content people stop for/],
   ['/tech', /Software that does real work/],
   ['/media', /Photo and video that make people stop scrolling/],
-  ['/events', /Events that run smoothly/],
   ['/work', /Projects we are proud of/],
   ['/packages', /Simple packages/],
-  ['/about', /Three crafts, one team/],
+  ['/about', /Two crafts, one team/],
   ['/contact', /Tell us what you are planning/],
   ['/nope', /This page doesn't exist/],
 ];
@@ -56,9 +55,9 @@ describe('pages', () => {
   });
 
   it('pre-fills the contact form from the URL', () => {
-    history.replaceState(null, '', '/contact?service=events&package=Event%20Story');
+    history.replaceState(null, '', '/contact?service=media&package=Brand%20Content');
     render(<App />);
-    expect((screen.getByLabelText(/^Service/) as HTMLSelectElement).value).toBe('events');
+    expect((screen.getByLabelText(/^Service/) as HTMLSelectElement).value).toBe('media');
   });
 
   it('shows validation errors on an empty contact form', () => {
@@ -80,9 +79,9 @@ describe('local assistant', () => {
   });
 
   it('answers from the content and offers a quote on buying intent', () => {
-    const a = answerLocally([{ role: 'user', content: 'How much does a wedding decor package cost?' }]);
+    const a = answerLocally([{ role: 'user', content: 'How much does a brand photo package cost?' }]);
     expect(a.suggestQuote).toBe(true);
-    expect(a.division).toBe('events');
+    expect(a.division).toBe('media');
     expect(a.text.length).toBeGreaterThan(40);
   });
 
