@@ -24,8 +24,8 @@ const N = 3;
 const STEP = 0.32;
 const VOXEL = 0.15;
 
-const COBALT = new THREE.Color('#3157ff');
-const HOT = new THREE.Color('#bfd0ff');
+const COBALT = new THREE.Color('#8f84ff'); // lavender (Tech) in the dusk palette
+const HOT = new THREE.Color('#e4deff');
 
 interface Props {
   quality: Quality;
@@ -90,7 +90,7 @@ export function GlassCube({ quality, assembleRef, assemble = 1 }: Props) {
         </instancedMesh>
       </group>
       {/* Blue light spilling out of the block onto nearby surfaces */}
-      <pointLight color="#3157ff" intensity={6} distance={4} decay={2} />
+      <pointLight color="#9d93ff" intensity={6} distance={4} decay={2} />
     </group>
   );
 }

@@ -20,14 +20,14 @@ export function DivisionArt({ id, className }: { id: DivisionId; className?: str
         <circle cx="120" cy="100" r="74" fill="none" stroke="rgb(255 255 255 / 0.3)" strokeWidth="14" />
         <circle cx="120" cy="100" r="46" fill="rgb(255 255 255 / 0.22)" />
         <circle cx="120" cy="100" r="20" fill="#fff" />
-        <circle cx="132" cy="88" r="6" fill="#ff5b3a" />
+        <circle cx="132" cy="88" r="6" fill="#ffae8a" />
       </svg>
   );
 }
 
 /** Generated cover art for portfolio slots that don't have a real image yet. */
 export function CoverArt({ id, seed = 0 }: { id: DivisionId; seed?: number }) {
-  const bg = { tech: '#3157ff', media: '#ff5b3a' }[id];
+  const bg = { tech: '#9d93ff', media: '#ffae8a' }[id];
   const fg = 'rgb(255 255 255 / 0.2)';
   const shift = (seed % 3) * 30;
   return (

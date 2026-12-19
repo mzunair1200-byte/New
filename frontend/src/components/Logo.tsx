@@ -11,8 +11,8 @@ export function LogoMark({ size = 30, ring = 'currentColor' }: { size?: number; 
           <rect x="2" y="2" width="22" height="22" rx="6" />
         </clipPath>
       </defs>
-      <rect x="2" y="2" width="22" height="22" rx="6" fill="#3157ff" />
-      <circle cx="26" cy="26" r="12" fill="#ff5b3a" />
+      <rect x="2" y="2" width="22" height="22" rx="6" fill="#9d93ff" />
+      <circle cx="26" cy="26" r="12" fill="#ffae8a" />
       {/* Where the two shapes overlap: the part both teams share. */}
       <circle cx="26" cy="26" r="12" fill={ring} clipPath={`url(#${clip})`} />
     </svg>

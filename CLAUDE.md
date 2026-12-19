@@ -27,12 +27,12 @@ frontend/                React 19 + TypeScript + Vite
   src/three/             All 3D code (lazy-loaded, separate "three" chunk)
     models/              Hand-built glass objects: GlassCube (Tech), Lens (Media)
     models/Replaceable.tsx  Drop-in swap for a real .glb model (see public/models/README.md)
-    StoryScene.tsx       Scroll-driven landing scene (camera stops, object animations, giant refracted words)
+    PortalScene.tsx      Landing hero: round portal in a concrete wall, sunset sky shader, figure, camera walks in on scroll
     FocusScene.tsx       One object on a division page (drag to rotate on desktop)
     Glass.tsx            Glass material (transmission) + Lightformer "photo studio" lighting
     Backdrop.tsx         Giant 3D serif words, soft glows, dust
     Effects.tsx, quality.ts  Bloom/vignette, high/low quality tiers
-  src/components/        Header, Footer, Story (pinned scroll story), Stage (division 3D + fallback), ChatWidget, Blocks
+  src/components/        Header (section nav), Hero (pinned portal hero), SectionLink, Stage (division 3D + fallback), ChatWidget, Blocks
   src/pages/             Home, Division (tech/media/events), Work, Packages, About, Contact, NotFound
   src/styles/global.css  Design tokens and all styles
   src/test/              Vitest smoke tests
@@ -60,38 +60,42 @@ uvicorn app.main:app --reload                  # API on :8000, docs at /docs
 pytest
 ```
 
-## Design system ("midnight studio" + light pages)
+## Design system ("dusk glass")
 
-- The home page opens in a dark 3D studio (`#07080b`) and then hands over to
-  light sections: white `#ffffff`, paper `#f3f2ee`, ink bands `#0b0c0f`.
-  Inspired by the dark, cinematic heroes of agency sites (realistic objects,
-  studio light, bloom) and the clean editorial type of others.
-- One colour per side, used for dots, accents, lights and the 3D glows:
-  Tech `#3157ff` (cobalt), Media `#ff5b3a` (coral).
-- Type: Inter Tight (headlines, tight tracking) + Inter (body) + Instrument
-  Serif italic for one or two accent words per headline (`<span className="serif">`).
-- Shape language: square = Tech, circle/lens = Media; the logo overlaps them.
-- Headlines: two-tone (grey lead-in + ink point, `.two-tone`), buttons are
-  pills with a round arrow chip, hero headline words rise in on load.
-- All tokens live at the top of `frontend/src/styles/global.css`.
+- Dark navy-slate everywhere (`--bg #0b0e17`) with fixed lavender/peach glows
+  behind the page (`body::before`), so frosted-glass panels (`.glass`,
+  `.glass-card`, `.chip-glass`) have something to blur.
+- Tech is lavender `#9d93ff`, Media is peach `#ffae8a`; accents use the
+  lavender-to-peach gradient (`--grad`). Main button: `.btn--grad`.
+- Type: Instrument Serif for headlines, Inter Tight for UI, Inter for body.
+- Shape language: square = Tech, circle = Media; the logo overlaps them.
+- A teammate will own the visual design later; keep tokens at the top of
+  `frontend/src/styles/global.css` so it is easy to restyle.
+
+## Page structure (UX)
+
+- Home is a one-pager in this order: hero, About (`#about`), Services
+  (`#services`), Better together, Work (`#work`), Process (`#process`),
+  Packages (`#packages`), FAQ (`#faq`), closing CTA.
+- Header links are `SectionLink`s: they glide to the section on home, and from
+  other pages go home and land there (`/#work`). The section being read is
+  marked with `aria-current="location"` (`useActiveSection`).
+- Detail pages (/tech, /media, /work, /packages, /about, /contact) are reached
+  from the sections and the footer. Phones keep a short "Book a call" in the header.
+- The pinned hero has a "Skip intro" link on wide screens.
 
 ## 3D (how it works)
 
-- **Objects**: a glass block with 27 glowing data cubes (Tech) and a camera
-  lens with a warm light behind it (Media), built in code. Realism comes from
-  refraction (drei `MeshTransmissionMaterial` on "high", physical transmission
-  on "low") and Lightformer softboxes, not from downloaded files.
-- **Giant words** "Tech" and "Media" are real 3D text (Instrument Serif italic,
-  `public/fonts/`), so the glass bends them.
-- **Scroll story** (`Story.tsx` + `StoryScene.tsx`): a 440vh section with a sticky
-  canvas, four chapters (intro, Tech, Media, together). Data cubes snap into a
-  grid, the focus ring turns, then the two objects drift together like the logo.
-- **Still renders** of the objects (`public/renders/*.webp`) are used on the
-  division cards, the "Better together" section, the CTA band, and as the
-  no-WebGL fallback. Re-render them if the objects change.
-- **Quality tiers** (`quality.ts`): "high" adds bloom/vignette, dust and the
-  heavier glass; "low" (phones, weak GPUs) skips them. `PerformanceMonitor` drops to "low".
-- **Fallbacks**: no WebGL or reduced motion shows the still renders.
+- **Landing hero** (`PortalScene.tsx` + `Hero.tsx`): a round portal cut into an
+  extruded concrete wall (procedural canvas texture), a sky plane with a small
+  GLSL shader (sunset gradient, sun, fbm clouds), a figure on steps, a low sun
+  casting the figure's shadow onto a reflective floor. Scroll walks the camera
+  toward the portal. Still render: `public/renders/portal.webp` (fallback).
+- **Division pages**: glass block with 27 glowing data cubes (Tech) and a
+  camera lens (Media), `FocusScene.tsx`. Stills in `public/renders/{tech,media,both}.webp`
+  still use the old cobalt/coral colours; re-render them.
+- **Quality tiers** (`quality.ts`): "high" adds bloom/vignette, reflections and
+  shadows; "low" (phones, weak GPUs) skips them. No WebGL or reduced motion shows stills.
 - **Real models**: export from Blender as .glb, compress with gltf-transform
   (meshopt + WebP), put in `public/models/`, register in `Replaceable.tsx`.
   Record the source and licence in `CREDITS.md`.
@@ -156,6 +160,13 @@ pytest
   "Better together" with combos, wide featured work, big-numeral steps,
   closing CTA "Let's make something people stop for". Checked in headless
   Chromium (SwiftShader) at 1440x900 and 390x844. Tests: 17 frontend, 21 backend.
+
+- **2026-12-19 (round 4)**: UX pass: home is a section-based one-pager with
+  section nav, active-section highlight, `/#section` deep links, skip intro,
+  short booking button on phones, focus moves to new content on page change.
+  Visual direction switched to "dusk glass" (glassmorphism, lavender/peach)
+  with a 3D portal hero, after a reference reel the owner liked. Tests: 18
+  frontend, 21 backend.
 
 ## Next goals (website)
 

@@ -91,7 +91,7 @@ export function Lens({ quality, focusRef, focus = 1 }: Props) {
       {/* Coral range line */}
       <mesh position={[0, 0, 0.12]}>
         <torusGeometry args={[R_OUT + 0.004, 0.012, 8, 160]} />
-        <meshStandardMaterial color="#ff5b3a" emissive="#ff5b3a" emissiveIntensity={0.6} roughness={0.4} />
+        <meshStandardMaterial color="#ffae8a" emissive="#ffae8a" emissiveIntensity={0.6} roughness={0.4} />
       </mesh>
       {/* Knurled focus ring: turns with focus */}
       <group ref={ring}>
@@ -132,7 +132,7 @@ export function Lens({ quality, focusRef, focus = 1 }: Props) {
         <meshBasicMaterial ref={glow} toneMapped={false} />
       </mesh>
       <Glow color="#ff7a52" position={[0, 0, -1.1]} scale={1.5} opacity={0.9} />
-      <pointLight ref={light} position={[0, 0, -0.6]} color="#ff5b3a" distance={5} decay={2} />
+      <pointLight ref={light} position={[0, 0, -0.6]} color="#ffae8a" distance={5} decay={2} />
     </group>
   );
 }

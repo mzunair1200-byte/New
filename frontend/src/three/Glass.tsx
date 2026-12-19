@@ -84,8 +84,8 @@ export function StudioLights({ intensity = 1 }: { intensity?: number }) {
         <Lightformer form="rect" intensity={5} position={[-6, 1, 1]} rotation-y={Math.PI / 2} scale={[0.6, 10, 1]} />
         <Lightformer form="rect" intensity={3} position={[6, 1, 2]} rotation-y={-Math.PI / 2} scale={[0.5, 10, 1]} />
         {/* Brand-colour bounce panels */}
-        <Lightformer form="rect" intensity={3.2} color="#3157ff" position={[-5, -1, -4]} rotation-y={Math.PI / 4} scale={[6, 5, 1]} />
-        <Lightformer form="rect" intensity={3.2} color="#ff5b3a" position={[5, -1, -4]} rotation-y={-Math.PI / 4} scale={[6, 5, 1]} />
+        <Lightformer form="rect" intensity={3.2} color="#9d93ff" position={[-5, -1, -4]} rotation-y={Math.PI / 4} scale={[6, 5, 1]} />
+        <Lightformer form="rect" intensity={3.2} color="#ffae8a" position={[5, -1, -4]} rotation-y={-Math.PI / 4} scale={[6, 5, 1]} />
         {/* Soft front fill and a small ring for a catch-light */}
         <Lightformer form="rect" intensity={0.8} position={[0, 0, 8]} scale={[10, 4, 1]} />
         <Lightformer form="ring" intensity={4} position={[2.5, 3, 5]} scale={1.2} />

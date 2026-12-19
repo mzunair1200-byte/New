@@ -28,7 +28,7 @@ afterEach(() => {
 });
 
 const ROUTES: [string, RegExp][] = [
-  ['/', /Websites, apps and content people stop for/],
+  ['/', /Websites and stories people stop for/],
   ['/tech', /Software that does real work/],
   ['/media', /Photo and video that make people stop scrolling/],
   ['/work', /Projects we are proud of/],

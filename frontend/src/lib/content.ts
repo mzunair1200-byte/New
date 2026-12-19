@@ -73,6 +73,8 @@ export interface Content {
   techQuote: { title: string; text: string; steps: string[] };
   work: WorkItem[];
   testimonials: { quote: string; name: string; role: string }[];
+  /** Hero stats card. Values stay placeholders until real numbers are confirmed. */
+  stats: { value: string; label: string }[];
   about: {
     headline: string;
     story: string;

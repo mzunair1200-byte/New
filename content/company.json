@@ -28,7 +28,7 @@
     {
       "id": "tech",
       "name": "Tech",
-      "color": "#3157ff",
+      "color": "#9d93ff",
       "short": "Websites, apps, AI and automation",
       "headline": "Software that does real work for your business.",
       "intro": "We design and build websites, web apps and mobile apps, and we plug AI and automation into the way you already work. Clean code, clear timelines, and you own everything we ship.",
@@ -120,7 +120,7 @@
     {
       "id": "media",
       "name": "Media",
-      "color": "#ff5b3a",
+      "color": "#ffae8a",
       "short": "Photography, video and social content",
       "headline": "Photo and video that make people stop scrolling.",
       "intro": "Brands, products and people. We plan the shoot, capture it properly and edit it into content you can use straight away, from campaign photos to short reels for every platform.",
@@ -399,5 +399,19 @@
         "role": "Lead, Media"
       }
     ]
-  }
+  },
+  "stats": [
+    {
+      "value": "__PLACEHOLDER__",
+      "label": "Projects delivered"
+    },
+    {
+      "value": "__PLACEHOLDER__",
+      "label": "Client satisfaction"
+    },
+    {
+      "value": "__PLACEHOLDER__",
+      "label": "Years of experience"
+    }
+  ]
 }
