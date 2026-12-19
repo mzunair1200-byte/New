@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ChatWidget } from './components/ChatWidget';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -37,10 +37,29 @@ function Page() {
   }
 }
 
+/**
+ * After moving to another page, put keyboard and screen-reader focus at the
+ * start of the new content (not left on a link that no longer exists).
+ * Skipped on first load so the browser starts at the top as usual.
+ */
+function FocusOnNavigate() {
+  const { page } = useRouter();
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    document.getElementById('main')?.focus({ preventScroll: true });
+  }, [page]);
+  return null;
+}
+
 export default function App() {
   useEffect(() => startSmoothScroll(), []);
   return (
     <RouterProvider>
+      <FocusOnNavigate />
       <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>
         Skip to content
       </a>

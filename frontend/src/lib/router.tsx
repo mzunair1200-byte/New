@@ -15,6 +15,8 @@ export type PageId = 'home' | 'tech' | 'media' | 'work' | 'packages' | 'about' |
 
 const PAGES: PageId[] = ['tech', 'media', 'work', 'packages', 'about', 'contact'];
 const MODE = import.meta.env.VITE_ROUTER === 'hash' ? 'hash' : 'path';
+/** "path" or "hash" (see the comment at the top). */
+export const ROUTER_MODE: 'path' | 'hash' = MODE;
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 
 interface Location {

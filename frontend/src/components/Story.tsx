@@ -10,6 +10,7 @@ import { Component, Fragment, lazy, Suspense, useEffect, useRef, useState, type 
 import { CONTENT, DIVISIONS, getDivision, type DivisionId } from '../lib/content';
 import { useInView } from '../lib/hooks';
 import { Link } from '../lib/router';
+import { SectionLink } from './SectionLink';
 import { hasWebGL, prefersReducedMotion } from '../lib/webgl';
 import { detectQuality, type Quality } from '../three/quality';
 import { StageFallbackArt } from './Art';
@@ -70,9 +71,9 @@ function HeroCopy() {
           <Link to="/contact" className="btn btn--light">
             {CONTENT.cta.label} <Arrow />
           </Link>
-          <Link to="/work" className="btn btn--ghost">
+          <SectionLink id="work" className="btn btn--ghost">
             See our work
-          </Link>
+          </SectionLink>
         </div>
       </div>
     </>
@@ -233,6 +234,10 @@ export function Story() {
             ))}
           </div>
         </div>
+        {/* The story is several screens long; this lets visitors (and keyboard users) jump past it. */}
+        <SectionLink id="about" className="story-skip">
+          Skip intro <span aria-hidden="true">↓</span>
+        </SectionLink>
         <div ref={rail} className="story-rail" data-active="-1" aria-hidden="true">
           {DIVISIONS.map((d) => (
             <span key={d.id} style={{ ['--c' as string]: d.color }}>

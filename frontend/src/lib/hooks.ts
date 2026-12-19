@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { scrollToId } from './scroll';
 
 /** Adds `is-visible` to elements with the `reveal` class as they scroll into view. */
 export function useReveal(deps: unknown[] = []) {
@@ -110,4 +111,76 @@ export function useDarkHeader<T extends HTMLElement>() {
     };
   }, []);
   return ref;
+}
+
+/**
+ * On mount, scroll to the section named in the address bar (/#work), so
+ * shared links and the header's section links from other pages land there.
+ */
+export function useScrollToHash() {
+  useEffect(() => {
+    // A plain #link typed or clicked while already home: jump there too.
+    const onHash = () => {
+      const target = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (target && document.getElementById(target)) scrollToId(target, true);
+    };
+    window.addEventListener('hashchange', onHash);
+    const id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (!id || !document.getElementById(id)) return () => window.removeEventListener('hashchange', onHash);
+    // Scroll now, then again as lazy images and the 3D story settle the layout,
+    // unless the visitor has started scrolling on their own.
+    let userScrolled = false;
+    const stop = () => (userScrolled = true);
+    window.addEventListener('wheel', stop, { passive: true, once: true });
+    window.addEventListener('touchstart', stop, { passive: true, once: true });
+    const go = () => !userScrolled && scrollToId(id, true);
+    const raf = requestAnimationFrame(go);
+    const timers = [250, 700, 1500].map((ms) => window.setTimeout(go, ms));
+    return () => {
+      cancelAnimationFrame(raf);
+      timers.forEach(clearTimeout);
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+    };
+  }, []);
+}
+
+/**
+ * Which of the given sections the visitor is reading now: the last one whose
+ * top has passed just under the header. Returns '' above the first one.
+ */
+export function useActiveSection(ids: string[], enabled: boolean): string {
+  const [active, setActive] = useState('');
+  const key = ids.join(',');
+  useEffect(() => {
+    if (!enabled) {
+      setActive('');
+      return;
+    }
+    const list = key.split(',');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.45;
+      let current = '';
+      for (const id of list) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [key, enabled]);
+  return active;
 }

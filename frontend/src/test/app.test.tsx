@@ -45,13 +45,29 @@ describe('pages', () => {
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeTruthy();
   });
 
-  it('navigates client-side from the header', () => {
+  it('navigates client-side to a division page', () => {
     render(<App />);
     act(() => {
       fireEvent.click(screen.getAllByRole('link', { name: /^Media$/ })[0]);
     });
     expect(window.location.pathname).toBe('/media');
     expect(screen.getByRole('heading', { level: 1, name: /Photo and video/ })).toBeTruthy();
+  });
+
+  it('header links jump to home sections, from any page', () => {
+    history.replaceState(null, '', '/about');
+    render(<App />);
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    const work = Array.from(nav.querySelectorAll('a')).find((a) => a.textContent === 'Work')!;
+    expect(work.getAttribute('href')).toBe('/#work');
+    act(() => {
+      fireEvent.click(work);
+    });
+    expect(window.location.pathname).toBe('/');
+    expect(window.location.hash).toBe('#work');
+    for (const id of ['about', 'services', 'work', 'process', 'packages', 'faq']) {
+      expect(document.getElementById(id)).toBeTruthy();
+    }
   });
 
   it('pre-fills the contact form from the URL', () => {

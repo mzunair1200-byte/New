@@ -2,7 +2,7 @@ import { CtaBand, Faq, PackageCard, TechQuote, WorkCard } from '../components/Bl
 import { Arrow } from '../components/Icons';
 import { Story } from '../components/Story';
 import { COMPANY, CONTENT, DIVISIONS } from '../lib/content';
-import { useReveal, useScrollWords, useTitle } from '../lib/hooks';
+import { useReveal, useScrollToHash, useScrollWords, useTitle } from '../lib/hooks';
 import { Link } from '../lib/router';
 import { asset } from '../three/quality';
 
@@ -35,7 +35,7 @@ function Statement() {
   const ref = useScrollWords<HTMLParagraphElement>();
   const words = COMPANY.statement.split(' ');
   return (
-    <section className="section statement-section">
+    <section id="about" className="section statement-section" aria-label="Who we are">
       <div className="container">
         <span className="kicker">Who we are</span>
         <p ref={ref} className="statement" aria-label={COMPANY.statement}>
@@ -45,6 +45,9 @@ function Statement() {
             </span>
           ))}
         </p>
+        <Link to="/about" className="text-link statement-more">
+          Meet the team <Arrow size={16} />
+        </Link>
       </div>
     </section>
   );
@@ -53,6 +56,7 @@ function Statement() {
 export default function Home() {
   useTitle(`${COMPANY.name} | ${COMPANY.tagline}`);
   useReveal();
+  useScrollToHash();
   const featured = CONTENT.work.filter((w) => w.featured).slice(0, 3);
 
   return (
@@ -61,7 +65,7 @@ export default function Home() {
       <Marquee />
       <Statement />
 
-      <section className="section section--tight-top">
+      <section id="services" className="section section--tight-top">
         <div className="container">
           <div className="section-head section-head--split reveal">
             <h2 className="two-tone">
@@ -134,7 +138,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section id="work" className="section">
         <div className="container">
           <div className="section-head section-head--split reveal">
             <h2 className="two-tone">
@@ -154,7 +158,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--paper">
+      <section id="process" className="section section--paper">
         <div className="container">
           <div className="section-head reveal">
             <h2 className="two-tone">
@@ -172,7 +176,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section id="packages" className="section">
         <div className="container">
           <div className="section-head section-head--split reveal">
             <h2 className="two-tone">
@@ -189,7 +193,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--paper">
+      <section id="faq" className="section section--paper">
         <div className="container faq-layout">
           <div className="section-head reveal" style={{ marginBottom: 0 }}>
             <span className="kicker">Questions</span>
