@@ -3,7 +3,7 @@ import { OPEN_ASSISTANT_EVENT } from '../components/ChatWidget';
 import { Spark } from '../components/Icons';
 import { ApiError, hasApi, submitEnquiry, type EnquiryPayload } from '../lib/api';
 import { COMPANY, CONTENT, DIVISIONS, clean, isPlaceholder } from '../lib/content';
-import { useTitle } from '../lib/hooks';
+import { useDarkHeader, useTitle } from '../lib/hooks';
 import { useRouter } from '../lib/router';
 
 type Status =
@@ -58,6 +58,7 @@ function summary(v: EnquiryPayload): string {
 
 export default function Contact() {
   useTitle(`Contact | ${COMPANY.name}`);
+  const hero = useDarkHeader<HTMLElement>();
   const { params } = useRouter();
   const [values, setValues] = useState<EnquiryPayload>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -149,10 +150,12 @@ export default function Contact() {
 
   return (
     <>
-      <section className="page-hero">
+      <section ref={hero} className="page-hero page-hero--dark">
         <div className="container inner">
           <span className="kicker">Contact</span>
-          <h1>Tell us what you are planning.</h1>
+          <h1>
+            Tell us what you are <span className="serif">planning.</span>
+          </h1>
           <p className="lead">A website, an app, a shoot, or all of it. Send a few details and we'll come back with ideas and a clear price. {COMPANY.responseTime}</p>
         </div>
       </section>

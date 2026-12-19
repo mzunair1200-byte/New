@@ -2624,3 +2624,97 @@ html[data-header='dark'] .site-header:not(.menu-open) .menu-toggle .bars span {
   -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 50%, transparent);
   mask-image: radial-gradient(70% 70% at 50% 50%, #000 50%, transparent);
 }
+
+/* ---------- Dark studio heroes on inner pages ---------- */
+
+.division-hero,
+.page-hero--dark {
+  margin-top: -77px; /* slide under the transparent header, like the home page */
+  padding-top: 77px;
+  background:
+    radial-gradient(60% 80% at 78% 40%, color-mix(in srgb, var(--c, #3157ff) 34%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, color-mix(in srgb, var(--c2, var(--c, #ff5b3a)) 16%, transparent), transparent 70%),
+    var(--night);
+  color: #f4f4f2;
+}
+
+.division-hero .grid {
+  min-height: min(86vh, 820px);
+}
+
+.division-hero h1 {
+  font-size: clamp(2.9rem, 6.4vw, 6.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.division-hero h1 .serif {
+  color: color-mix(in srgb, var(--c) 55%, #fff);
+}
+
+.division-hero .lead {
+  color: #c4c7cd;
+  opacity: 1;
+}
+
+.division-hero .kicker::before {
+  background: var(--c) !important;
+}
+
+.division-hero .stage {
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+  aspect-ratio: 1 / 1;
+}
+
+.division-hero .highlights {
+  border-top-color: var(--line-dark);
+}
+
+.division-hero .highlights li {
+  color: #e2e3e6;
+}
+
+.division-hero .highlights li::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  vertical-align: 2px;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+.page-hero--dark {
+  --c: #3157ff;
+  --c2: #ff5b3a;
+  padding-bottom: clamp(56px, 8vw, 112px);
+}
+
+.page-hero--dark .inner {
+  padding-top: clamp(48px, 9vw, 128px);
+  max-width: 1040px;
+}
+
+.page-hero--dark h1 {
+  font-size: clamp(3rem, 7.4vw, 7rem);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.page-hero--dark .lead,
+.page-hero--dark .kicker {
+  color: #c4c7cd;
+}
+
+/* The section right after a dark hero needs its own top padding back. */
+.page-hero--dark + .section {
+  padding-top: var(--section) !important;
+}
+
+@media (max-width: 900px) {
+  .division-hero .grid { min-height: 0; }
+  .division-hero .stage { aspect-ratio: 1 / 0.8; max-height: 420px; }
+}

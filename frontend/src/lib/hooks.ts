@@ -86,3 +86,28 @@ export function useScrollWords<T extends HTMLElement>() {
   }, []);
   return ref;
 }
+
+/**
+ * Keeps the header in its light-on-dark style while a dark hero is under it,
+ * and switches back once the hero has scrolled away.
+ */
+export function useDarkHeader<T extends HTMLElement>() {
+  const ref = useRef<T | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const update = () => {
+      root.dataset.header = el.getBoundingClientRect().bottom > 80 ? 'dark' : 'light';
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      root.dataset.header = 'light';
+    };
+  }, []);
+  return ref;
+}

@@ -45,8 +45,8 @@ export default function FocusScene({ focus, paused = false }: { focus: DivisionI
       <PerformanceMonitor onDecline={() => setQuality('low')} />
       <Suspense fallback={null}>
         <StudioLights />
-        {/* White glow behind the object so the glass has something bright to bend on the coloured page */}
-        <Glow color="#ffffff" position={[0, 0, -2.5]} scale={7} opacity={0.35} />
+        {/* A glow in the division's colour behind the object, so the glass has light to bend */}
+        <Glow color={focus === 'tech' ? '#3157ff' : '#ff5b3a'} position={[0, 0, -2.2]} scale={6} opacity={0.6} />
         <PresentationControls enabled={!coarse} global={false} cursor snap speed={1.4} polar={[-0.25, 0.35]} azimuth={[-0.9, 0.9]}>
           <AutoTurn enabled={!!coarse}>
             <Float speed={1.3} rotationIntensity={0.25} floatIntensity={0.5}>

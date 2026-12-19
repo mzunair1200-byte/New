@@ -1,19 +1,22 @@
 import { CtaBand, Faq, PackageCard, TechQuote } from '../components/Blocks';
 import { COMPANY, CONTENT } from '../lib/content';
-import { useReveal, useTitle } from '../lib/hooks';
+import { useDarkHeader, useReveal, useTitle } from '../lib/hooks';
 
 export default function Packages() {
   useTitle(`Packages | ${COMPANY.name}`);
   useReveal();
+  const hero = useDarkHeader<HTMLElement>();
   const pricingFaqs = CONTENT.faqs.filter((f) => /price|hire/i.test(f.q)).concat(
     CONTENT.divisions.flatMap((d) => d.faqs).filter((f) => /deposit|raw|travel/i.test(f.q)),
   );
   return (
     <>
-      <section className="page-hero">
+      <section ref={hero} className="page-hero page-hero--dark">
         <div className="container inner">
           <span className="kicker">Packages</span>
-          <h1>Simple packages. Honest prices.</h1>
+          <h1>
+            Simple packages. <span className="serif">Honest prices.</span>
+          </h1>
           <p className="lead">Media comes in fixed bundles you can adjust. Software is different for everyone, so tech projects get a fixed quote after a free call.</p>
         </div>
       </section>
@@ -39,7 +42,7 @@ export default function Packages() {
         </div>
       </section>
       <div style={{ paddingTop: 'var(--section)' }}>
-        <CtaBand title="Not sure which package fits?" text="Tell us your date, guest count and budget, and we'll suggest the right mix." />
+        <CtaBand title="Not sure which package fits?" text="Tell us what you need, your timeline and your budget, and we'll suggest the right mix." />
       </div>
     </>
   );
