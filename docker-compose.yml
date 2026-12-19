@@ -1,0 +1,19 @@
+# Local full-stack run: `docker compose up --build`
+# API on http://localhost:8000 (docs at /docs). Run the frontend with `npm run dev` in /frontend.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      CORS_ORIGINS: http://localhost:5173
+    ports:
+      - "8000:8000"
+    volumes:
+      - api-data:/srv/data
+
+volumes:
+  api-data:
