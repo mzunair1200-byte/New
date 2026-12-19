@@ -1,15 +1,15 @@
 /**
- * Holds a 3D scene. Decides between the real scene and a static fallback,
- * loads the 3D code lazily, and pauses rendering while off screen.
+ * Holds a division's 3D model on its page. Decides between the real scene
+ * and a static fallback, loads the 3D code lazily, and pauses rendering
+ * while off screen.
  */
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import type { DivisionId } from '../lib/content';
 import { useInView } from '../lib/hooks';
-import { useRouter } from '../lib/router';
 import { hasWebGL, prefersReducedMotion } from '../lib/webgl';
 import { StageFallbackArt } from './Art';
 
-const HeroScene = lazy(() => import('../three/HeroScene'));
+const FocusScene = lazy(() => import('../three/FocusScene'));
 
 /** If the 3D scene throws (driver issues, lost context), show the fallback instead. */
 class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
@@ -22,9 +22,8 @@ class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode
   }
 }
 
-export function Stage({ focus, className = 'hero-stage', caption }: { focus?: DivisionId; className?: string; caption?: string }) {
+export function Stage({ focus, className = 'stage' }: { focus: DivisionId; className?: string }) {
   const [ref, inView] = useInView<HTMLDivElement>();
-  const { navigate } = useRouter();
   const [can3D, setCan3D] = useState(false);
 
   useEffect(() => {
@@ -42,13 +41,12 @@ export function Stage({ focus, className = 'hero-stage', caption }: { focus?: Di
       {can3D ? (
         <SceneBoundary fallback={fallback}>
           <Suspense fallback={fallback}>
-            <HeroScene focus={focus} paused={!inView} onSelect={focus ? undefined : (id) => navigate(`/${id}`)} />
+            <FocusScene focus={focus} paused={!inView} />
           </Suspense>
         </SceneBoundary>
       ) : (
         fallback
       )}
-      {caption && <p className="stage-caption">{caption}</p>}
     </div>
   );
 }

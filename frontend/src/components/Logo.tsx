@@ -1,7 +1,7 @@
 import { COMPANY } from '../lib/content';
 
 /** The logo mark: one shape per division (square = Tech, circle = Media, arch = Events). */
-export function LogoMark({ size = 30, ring = '#0b0c0f' }: { size?: number; ring?: string }) {
+export function LogoMark({ size = 30, ring = 'currentColor' }: { size?: number; ring?: string }) {
   return (
     <svg className="logo-mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
       <rect x="2" y="2" width="16" height="16" rx="4.5" fill="#3157ff" />
@@ -13,10 +13,10 @@ export function LogoMark({ size = 30, ring = '#0b0c0f' }: { size?: number; ring?
 }
 
 /** Mark + company name. The name is flagged while it is still a placeholder. */
-export function Logo({ ring }: { ring?: string }) {
+export function Logo() {
   return (
     <>
-      <LogoMark ring={ring} />
+      <LogoMark />
       <span className={COMPANY.nameIsPlaceholder ? 'ph' : undefined} title={COMPANY.nameIsPlaceholder ? 'Placeholder: company name not decided yet' : undefined}>
         {COMPANY.name}
       </span>

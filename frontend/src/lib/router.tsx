@@ -8,6 +8,7 @@
  *
  * Pages link with <Link to="/tech">; the mode decides how the URL looks.
  */
+import { scrollToTop } from './scroll';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type AnchorHTMLAttributes, type ReactNode } from 'react';
 
 export type PageId = 'home' | 'tech' | 'media' | 'events' | 'work' | 'packages' | 'about' | 'contact' | 'notfound';
@@ -78,7 +79,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       history.pushState(null, '', toHref(to));
     }
     setLoc(readLocation());
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    scrollToTop();
   }, []);
 
   const value = useMemo(() => ({ ...loc, navigate }), [loc, navigate]);

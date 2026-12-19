@@ -37,7 +37,7 @@ export function Header() {
         <Link to="/" className="brand" aria-label="Home">
           <Logo />
         </Link>
-        <nav className={`nav${open ? ' is-open' : ''}`} aria-label="Main">
+        <nav className={`nav${open ? ' is-open' : ''}`} aria-label="Main" data-lenis-prevent>
           <ul id="nav-list" className="nav-list">
             {NAV.map((item) => (
               <li key={item.to}>

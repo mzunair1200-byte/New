@@ -27,7 +27,7 @@ export function Footer() {
         <div className="footer-top">
           <div>
             <Link to="/" className="brand" aria-label="Home">
-              <Logo ring="#ffffff" />
+              <Logo />
             </Link>
             <p>{COMPANY.description}</p>
             <Link to="/contact" className="btn btn--light">

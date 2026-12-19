@@ -17,7 +17,7 @@ content and turns interest into a quote request.
 
 | Part | Tech |
 | --- | --- |
-| Frontend | React 19, TypeScript, Vite, React Three Fiber + drei (3D hero) |
+| Frontend | React 19, TypeScript, Vite, React Three Fiber + drei + postprocessing (scroll-driven 3D story), Lenis smooth scroll |
 | Backend | FastAPI, SQLAlchemy 2 (SQLite to start), Pydantic v2 |
 | AI assistant | Groq (OpenAI-compatible API, streamed over SSE), TF-IDF retrieval over the site content, offline fallback |
 | Tests | Vitest + Testing Library (frontend), pytest (backend), GitHub Actions CI |
@@ -30,6 +30,7 @@ frontend/              React app (pages, components, 3D scene, chat widget)
 backend/               FastAPI app (enquiries, admin, assistant), tests, Dockerfile
 docker-compose.yml     Runs the API locally in Docker
 CLAUDE.md              Project notes: decisions, conventions, progress log, next goals
+CREDITS.md             Sources and licences of 3D assets, fonts and libraries
 ```
 
 ## Run it locally

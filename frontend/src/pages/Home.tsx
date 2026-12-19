@@ -1,7 +1,7 @@
 import { DivisionArt } from '../components/Art';
 import { Chip, CtaBand, Faq, PackageCard, TechQuote, WorkCard } from '../components/Blocks';
 import { Arrow } from '../components/Icons';
-import { Stage } from '../components/Stage';
+import { Story } from '../components/Story';
 import { COMPANY, CONTENT, DIVISIONS } from '../lib/content';
 import { useReveal, useTitle } from '../lib/hooks';
 import { Link } from '../lib/router';
@@ -15,39 +15,9 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <span className="kicker">{COMPANY.tagline}</span>
-            <h1>
-              The website, the shoot and the event. <em>One team.</em>
-            </h1>
-            <p className="lead">
-              We build software, capture photo and video, and run events. Hire one division, or bring us the whole
-              project and deal with one partner from the first call to the last guest.
-            </p>
-            <div className="btn-row">
-              <Link to="/contact" className="btn">
-                {CONTENT.cta.label} <Arrow />
-              </Link>
-              <Link to="/work" className="btn btn--ghost">
-                See our work
-              </Link>
-            </div>
-            <ul className="hero-points" aria-label="Our divisions">
-              {DIVISIONS.map((d) => (
-                <li key={d.id}>
-                  <span className="nav-dot" style={{ background: d.color }} aria-hidden="true" />
-                  {d.short}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <Stage caption="Tap a shape to explore that division" />
-        </div>
-      </section>
+      <Story />
 
-      <div className="marquee" aria-hidden="true">
+      <div className="marquee marquee--dark" aria-hidden="true">
         <div className="marquee-track">
           {[...MARQUEE, ...MARQUEE].map((m, i) => (
             <span className="marquee-item" key={i}>
@@ -63,7 +33,9 @@ export default function Home() {
           <div className="section-head section-head--split reveal">
             <div style={{ display: 'grid', gap: 18 }}>
               <span className="kicker">What we do</span>
-              <h2>Three crafts that work better side by side.</h2>
+              <h2>
+                Three crafts that work better <span className="serif">side by side.</span>
+              </h2>
             </div>
             <p className="lead">
               Each division has its own specialists and its own process. Together they cover everything a brand,
@@ -99,7 +71,9 @@ export default function Home() {
           <div className="section-head section-head--split reveal">
             <div style={{ display: 'grid', gap: 18 }}>
               <span className="kicker">Better together</span>
-              <h2>One plan, one team, no hand-offs between vendors.</h2>
+              <h2>
+                One plan, one team, <span className="serif">no hand-offs</span> between vendors.
+              </h2>
             </div>
             <p className="lead">
               Most projects need more than one skill. Because ours sit in the same team, the details never fall
@@ -127,7 +101,9 @@ export default function Home() {
           <div className="section-head section-head--split reveal">
             <div style={{ display: 'grid', gap: 18 }}>
               <span className="kicker">Selected work</span>
-              <h2>Recent projects across all three divisions.</h2>
+              <h2>
+                Recent projects across <span className="serif">all three</span> divisions.
+              </h2>
             </div>
             <div>
               <Link to="/work" className="text-link">
@@ -147,7 +123,9 @@ export default function Home() {
         <div className="container">
           <div className="section-head reveal">
             <span className="kicker">How it works</span>
-            <h2>From first call to finished work in four steps.</h2>
+            <h2>
+              From first call to <span className="serif">finished work</span> in four steps.
+            </h2>
           </div>
           <ol className="steps">
             {CONTENT.process.map((p) => (
@@ -182,7 +160,9 @@ export default function Home() {
         <div className="container faq-layout">
           <div className="section-head reveal" style={{ marginBottom: 0 }}>
             <span className="kicker">Questions</span>
-            <h2>Good to know before you call.</h2>
+            <h2>
+              Good to know <span className="serif">before you call.</span>
+            </h2>
             <p className="muted">Still curious? Ask our assistant in the corner, or get in touch.</p>
           </div>
           <div className="reveal">

@@ -1,8 +1,10 @@
+import { useEffect } from 'react';
 import { ChatWidget } from './components/ChatWidget';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { COMPANY } from './lib/content';
 import { RouterProvider, useRouter } from './lib/router';
+import { startSmoothScroll } from './lib/scroll';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Division from './pages/Division';
@@ -37,6 +39,7 @@ function Page() {
 }
 
 export default function App() {
+  useEffect(() => startSmoothScroll(), []);
   return (
     <RouterProvider>
       <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>

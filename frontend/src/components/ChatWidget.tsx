@@ -138,7 +138,7 @@ export function ChatWidget() {
         </button>
       </header>
 
-      <div className="chat-log" ref={logRef} aria-live="polite">
+      <div className="chat-log" ref={logRef} aria-live="polite" data-lenis-prevent>
         <p className="msg msg--bot">{WELCOME}</p>
         {messages.length === 0 && (
           <div className="chat-suggest">

@@ -23,8 +23,14 @@ frontend/                React 19 + TypeScript + Vite
   src/lib/router.tsx     Tiny router: "path" mode (/tech) or "hash" mode (#tech, previews)
   src/lib/api.ts         Backend calls (enquiries, chat stream); falls back when no API
   src/lib/assistantLocal.ts  In-browser assistant fallback (same logic as the backend fallback)
-  src/three/HeroScene.tsx    React Three Fiber scene (lazy-loaded, separate chunk)
-  src/components/        Header, Footer, Stage (3D + fallback), ChatWidget, Blocks (cards, FAQ, CTA)
+  src/lib/scroll.ts      Lenis smooth scrolling + scrollToTop
+  src/three/             All 3D code (lazy-loaded, separate "three" chunk)
+    models/              Hand-built PBR models: Laptop (Tech), Camera (Media), MirrorBall (Events)
+    models/Replaceable.tsx  Drop-in swap for a real .glb model (see public/models/README.md)
+    StoryScene.tsx       Scroll-driven landing scene (camera stops, model animations, reflective floor)
+    FocusScene.tsx       One model on a division page (drag to rotate on desktop)
+    Studio.tsx, Effects.tsx, quality.ts  HDRI lighting, bloom/vignette, high/low quality tiers
+  src/components/        Header, Footer, Story (pinned scroll story), Stage (division 3D + fallback), ChatWidget, Blocks
   src/pages/             Home, Division (tech/media/events), Work, Packages, About, Contact, NotFound
   src/styles/global.css  Design tokens and all styles
   src/test/              Vitest smoke tests
@@ -52,25 +58,49 @@ uvicorn app.main:app --reload                  # API on :8000, docs at /docs
 pytest
 ```
 
-## Design system ("studio light")
+## Design system ("midnight studio" + light pages)
 
-- Grounds: white `#ffffff`, paper `#f3f2ee`, ink bands `#0b0c0f`.
-- One colour per division, used for fields, dots and the 3D objects:
+- The home page opens in a dark 3D studio (`#07080b`) and then hands over to
+  light sections: white `#ffffff`, paper `#f3f2ee`, ink bands `#0b0c0f`.
+  Inspired by the dark, cinematic heroes of agency sites (realistic objects,
+  studio light, bloom) and the clean editorial type of others.
+- One colour per division, used for dots, accents, lights and the models:
   Tech `#3157ff` (cobalt), Media `#ff5b3a` (coral), Events `#f5b400` (saffron).
   Text on saffron is ink, never white.
-- Type: Inter Tight (headlines, tight tracking) + Inter (body), self-hosted via Fontsource.
-- Shape language: square = Tech, circle/lens = Media, arch/ring = Events.
-  Used in the logo, the 3D hero, card art and the fallback illustrations.
-- Buttons are pills; cards have 22px radius; sections alternate white / paper / ink.
+- Type: Inter Tight (headlines, tight tracking) + Inter (body) + Instrument
+  Serif italic for one or two accent words per headline (`<span className="serif">`).
+- Shape language: square = Tech, circle/lens = Media, arch/ring = Events
+  (logo, fallback art, cards).
 - All tokens live at the top of `frontend/src/styles/global.css`.
+
+## 3D (how it works)
+
+- **Models**: built in code with physically based materials, lit by a small
+  CC0 studio HDRI (`public/hdri/studio.exr`). No downloads besides the 108 KB HDRI.
+- **Scroll story** (`Story.tsx` + `StoryScene.tsx`): a 520vh section with a sticky
+  canvas. Scroll progress 0..1 picks camera "stops" (intro, Tech, Media, Events,
+  together); the camera eases between them. Laptop lid opens, lens focus ring
+  turns, stage lights rise on the mirror ball. Text panels fade per chapter.
+  Framing adapts to the screen: subject on the right on wide screens, on top on phones.
+- **Quality tiers** (`quality.ts`): "high" adds bloom/vignette/grain, a reflective
+  floor and denser mirror tiles; "low" (phones, weak GPUs) skips them.
+  `PerformanceMonitor` drops to "low" if the frame rate falls.
+- **Fallbacks**: no WebGL or reduced motion shows a static version with SVG art.
+  A scene crash is caught by an error boundary and shows the same fallback.
+- **Real models**: export from Blender as .glb, compress with gltf-transform
+  (meshopt + WebP), put in `public/models/`, register in `Replaceable.tsx`.
+  Record the source and licence in `CREDITS.md`.
 
 ## Conventions
 
 - **Content changes go in `content/company.json`**, never hard-coded in components.
 - Unknown values use the marker `__PLACEHOLDER__` (or `nameIsPlaceholder: true`).
   The UI shows them with a dashed yellow outline (`.ph`) so they are easy to spot.
-- 3D must stay optional: `Stage` shows an SVG fallback when WebGL is missing,
+- 3D must stay optional: `Story` and `Stage` show SVG fallbacks when WebGL is missing,
   motion is reduced, or the scene errors. Rendering pauses off screen.
+- Keep all three.js/drei imports inside `src/three/` (lazy-loaded). Importing drei
+  from a normal component pulls the whole 3D bundle into the first page load.
+- Elements that scroll on their own need `data-lenis-prevent`.
 - The assistant answers **only** from the knowledge base built from
   `company.json`. Never let it invent prices, dates or clients.
 - No secrets in the repo. Groq key and admin token come from environment variables.
@@ -102,19 +132,31 @@ pytest
   understands common Roman Urdu words. Tests: 16 frontend, 21 backend. CI on
   GitHub Actions. Dockerfile and docker-compose for the API.
   Not yet checked in a real browser at desktop and phone widths.
+- **2026-12-19 (round 2)**: Landing page rebuilt as a scroll-driven 3D story in a
+  dark studio, after studying AWSMD, Halo Lab, Flying Bisons and Shape. Basic
+  shapes replaced by detailed hand-built models (aluminium laptop with live
+  screen and backlit keys, mirrorless camera with lathe-turned lens and coated
+  glass, mirror ball with ~1,400 tiles and volumetric spotlights), studio HDRI,
+  bloom, reflective floor, Lenis smooth scroll, Instrument Serif accents, dark
+  header over the studio. Division pages show the same models (drag to rotate).
+  Drop-in .glb support for Blender models. 3D model tests via the R3F test
+  renderer (19 frontend tests). Still not checked in a real browser (none
+  available in that session); framing was checked numerically.
 
 ## Next goals (website)
 
 1. Fill in the placeholders above, starting with the name and contact details.
-2. Check every page in a real browser (desktop and phone) and tune spacing, the
-   3D scene's framing and performance on low-end Android phones.
-3. Real portfolio: case-study pages for tech projects (problem, solution, result).
-4. Admin dashboard page (React) on top of the existing admin API.
-5. Email notifications for new enquiries (SMTP or a provider) in `notifier.py`.
-6. Assistant: add embeddings-based retrieval, conversation logging with consent,
+2. Check every page in a real browser (desktop and phone): the scroll story's
+   camera framing, text readability over the 3D, and frame rate on low-end Android.
+3. Model the three hero objects in Blender (laptop, camera, mirror ball or other
+   signature props), export as .glb and swap them in via `Replaceable.tsx`.
+4. Real portfolio: case-study pages for tech projects (problem, solution, result).
+5. Admin dashboard page (React) on top of the existing admin API.
+6. Email notifications for new enquiries (SMTP or a provider) in `notifier.py`.
+7. Assistant: add embeddings-based retrieval, conversation logging with consent,
    and an evaluation set of real visitor questions. Optionally move the pipeline
    to LangGraph (understand -> retrieve -> respond is already split into steps).
-7. Move to Postgres with Alembic migrations before going live.
-8. SEO: pre-render pages (or move to a framework with SSR), sitemap, OG image.
-9. Analytics and a cookie-free visitor counter.
-10. Deploy (frontend static host + backend container), only after the owner approves.
+8. Move to Postgres with Alembic migrations before going live.
+9. SEO: pre-render pages (or move to a framework with SSR), sitemap, OG image.
+10. Analytics and a cookie-free visitor counter.
+11. Deploy (frontend static host + backend container), only after the owner approves.
