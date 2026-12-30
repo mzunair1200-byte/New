@@ -191,9 +191,17 @@ pytest
 
 - **2026-12-30 (KODE phase 2A)**: redesigned home hero and navigation with an editorial headline, minimal navigation, direct CTAs, and no placeholder proof or repeated process card. Portal scene and camera unchanged. Static layout remains readable. No new dependencies; local build and browser checks pending.
 
+- **2026-12-30 (KODE phase 2B.1)**: branded, non-modal hero readiness loader using the actual scene frame signal. No fake progress or minimum delay. Eight-second fallback, manual opt-out, scene-error fallback, and no WebGL/reduced-motion bypass. First frames run before any offscreen pause; scroll progress matches the actual sticky height. Existing sunset and camera rig retained. Local runtime check pending.
+
+- **2026-12-30 (KODE entrance revision)**: replaced the small readiness card with an opaque, hero-sized brand curtain. Three-piece logo assembly, centered wordmark, restrained ember highlight and upward reveal. Minimum entrance 600ms, only at top-level home; skip/scroll bypass and eight-second fallback retained. Header remains reachable. Local visual check pending.
+
+- **2026-12-30 (KODE kinetic mark)**: CSS-only logo tilt, pointer parallax and separated mark pieces on hover/press. No additional dependency, no new wait on production. Local-only `?intro-preview=1` holds the brand entrance for five seconds for art-direction testing.
+
+- **2026-12-30 (mechanical K loop)**: the three pieces open, rotate independently during a slight perspective orbit and reform into the original mark. The first complete loop takes 1 second to settle; a 1100ms entrance minimum permits a complete reveal on fast loads. Remaining cycles pause on exit, pointer feedback remains independent. No new packages. Dev-only preview and the eight-second fallback retained.
+
 ## Next goals (website)
 
-1. Build/test and review the new hero and navigation. Next, prototype the readiness-aware KODE loader and hybrid architectural scene; keep the portal until the replacement is proven.
+1. Build/test the readiness loader on a cold load, then prototype the hybrid architectural scene; keep the portal until the replacement is proven.
 2. Check every page in a real browser (desktop and phone): the portal hero's
    camera walk, text readability over the 3D, and frame rate on low-end Android.
 3. Model signature props in Blender (for example the glass block and lens, or

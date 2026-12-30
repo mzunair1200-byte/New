@@ -2453,3 +2453,203 @@ h1 .serif, h2 .serif, .grad-text, .mq-item.serif, .steps li::before {
 .header-cta .arrow, .hero-copy .btn .arrow {
   width: 16px; height: 16px; padding: 0; background: none; color: currentColor; border-radius: 0;
 }
+
+
+/* KODE cinematic entrance. It is an opaque stage over the first hero
+   viewport, not a notification card or a fake progress bar. The ready canvas
+   is already underneath when the curtain lifts. */
+.hero-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--header) + 12px) var(--gutter) 76px;
+  background: var(--bg);
+  color: var(--text);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -101%, 0);
+  transition: transform 0.66s var(--ease), opacity 0.45s ease, visibility 0s linear 0.66s;
+}
+.hero-loader.is-loading {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: none;
+}
+
+.hero-loader-status {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.hero-loader-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(108px, 17vw, 184px);
+  aspect-ratio: 1;
+  transform: perspective(640px)
+    translate3d(var(--kode-shift-x, 0px), var(--kode-shift-y, 0px), 0)
+    rotateX(var(--kode-tilt-x, 0deg)) rotateY(var(--kode-tilt-y, 0deg))
+    scale(var(--kode-press, 1));
+  transition: transform 0.36s var(--ease);
+  touch-action: pan-y;
+}
+.hero-loader-rotor {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  animation: kode-orbit 2.5s var(--ease) infinite both paused;
+}
+.hero-loader-status .logo-mark {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--text);
+  filter: drop-shadow(0 3px 0 #514c47) drop-shadow(0 12px 15px rgb(0 0 0 / 0.6));
+}
+
+/* The mechanical loop uses transform; independent translate and pointer
+   rotation preserve the hover/touch feedback without overriding the loop. */
+.hero-loader-mark .logo-mark g > * {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: translate 0.34s var(--ease);
+}
+.hero-loader-mark .logo-mark g > :nth-child(1) { translate: calc(0px - var(--kode-spread, 0px)) 0; }
+.hero-loader-mark .logo-mark g > :nth-child(2) { translate: var(--kode-spread, 0px) calc(0px - var(--kode-spread, 0px)); }
+.hero-loader-mark .logo-mark g > :nth-child(3) { translate: var(--kode-spread, 0px) var(--kode-spread, 0px); }
+@media (hover: hover) and (pointer: fine) {
+  .hero-loader-mark:hover { --kode-spread: 4px; }
+}
+.hero-loader-wordmark {
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+  line-height: 1;
+  letter-spacing: 0.20em;
+  padding-left: 0.20em;
+  font-weight: 800;
+}
+.hero-loader-caption {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+}
+.hero-loader.is-loading .hero-loader-wordmark,
+.hero-loader.is-loading .hero-loader-caption {
+  animation: kode-type-in 0.55s var(--ease) both;
+}
+.hero-loader.is-loading .hero-loader-caption { animation-delay: 100ms; }
+
+/* The K is a three-part mechanism: open, turn, align, settle.
+   Configure animations paused by default so the hidden loader is not
+   wasting frames and its pose does not snap during the curtain exit. */
+.hero-loader .logo-mark g > :nth-child(1) {
+  animation: kode-spine-orbit 2.5s var(--ease) infinite both paused;
+}
+.hero-loader .logo-mark g > :nth-child(2) {
+  animation: kode-upper-orbit 2.5s var(--ease) infinite both paused;
+}
+.hero-loader .logo-mark g > :nth-child(3) {
+  animation: kode-lower-orbit 2.5s var(--ease) infinite both paused;
+}
+.hero-loader.is-loading .hero-loader-rotor,
+.hero-loader.is-loading .logo-mark g > * {
+  animation-play-state: running;
+}
+
+/* A measured orbit rather than a 360-degree spin. This keeps the silhouette
+   recognizable and avoids the flat SVG disappearing edge-on. At 40% the
+   original mark is restored: exactly 1 second into the 2.5-second loop. */
+@keyframes kode-orbit {
+  0%, 40%, 100% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  12% { transform: rotateX(-9deg) rotateY(-24deg) rotateZ(-5deg); }
+  23% { transform: rotateX(12deg) rotateY(31deg) rotateZ(4deg); }
+  32% { transform: rotateX(-3deg) rotateY(7deg) rotateZ(-1deg); }
+}
+@keyframes kode-spine-orbit {
+  0%, 40%, 100% { transform: none; }
+  14% { transform: translate(-23px, 0) rotate(-9deg); }
+  25% { transform: translate(-19px, 2px) rotate(7deg); }
+  34% { transform: translate(-3px, 0) rotate(-1deg); }
+}
+@keyframes kode-upper-orbit {
+  0%, 40%, 100% { transform: none; fill: var(--text); }
+  14% { transform: translate(23px, -22px) rotate(20deg); fill: var(--media); }
+  25% { transform: translate(26px, -15px) rotate(-11deg); fill: var(--media); }
+  34% { transform: translate(3px, -2px) rotate(2deg); fill: var(--text); }
+}
+@keyframes kode-lower-orbit {
+  0%, 40%, 100% { transform: none; }
+  14% { transform: translate(23px, 22px) rotate(-20deg); }
+  25% { transform: translate(26px, 15px) rotate(11deg); }
+  34% { transform: translate(3px, 2px) rotate(-2deg); }
+}
+@keyframes kode-type-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-loader-skip {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 0;
+  color: var(--text-2);
+  background: none;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hero-loader-skip span { font-size: 17px; color: var(--media); }
+.hero-loader-skip:hover,
+.hero-loader-skip:focus-visible { color: var(--text); }
+
+/* The entrance visually obscures these controls, and React marks them inert
+   until the reveal. Keep the opening navigation outside the curtain. */
+.hero--intro .hero-ui, .hero--intro .hero-bottom { pointer-events: none; }
+html:has(.hero--intro) .chat-launcher { visibility: hidden; }
+
+@media (max-height: 480px) {
+  .hero-loader { padding-top: var(--header); padding-bottom: 58px; }
+  .hero-loader-status { gap: 10px; }
+  .hero-loader-mark { width: 70px; }
+  .hero-loader-wordmark { font-size: 1.4rem; }
+  .hero-loader-caption { margin-top: 0; }
+  .hero-loader-skip { bottom: 8px; }
+}
+
+/* Always show the still and the introduction until the real scene is ready.
+   The progress ref continues tracking scroll, so the camera catches up. */
+.hero--loading .hero-ui,
+.hero--loading .hero-shade { opacity: 1; transform: none; }
+.hero--loading[data-copy-hidden='true'] .hero-ui:not(:focus-within) { visibility: visible; }
+.hero--loading .hero-fade { opacity: 0; }
+
+/* System reduced motion already selects the static hero. This also guards
+   against an operating-system preference change mid-load. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-loader .logo-mark g > *,
+  .hero-loader-rotor,
+  .hero-loader.is-loading .hero-loader-wordmark,
+  .hero-loader.is-loading .hero-loader-caption { animation: none; }
+  .hero-loader { transition: none; }
+  .hero-loader-mark { transform: none; transition: none; }
+  .hero-loader-mark .logo-mark g > * { animation: none !important; translate: none !important; transition: none; }
+  .hero-loader.is-loading .hero-loader-rotor { animation: none; }
+}
