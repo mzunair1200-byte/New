@@ -60,23 +60,16 @@ uvicorn app.main:app --reload                  # API on :8000, docs at /docs
 pytest
 ```
 
-## Design system ("dusk glass")
+## Design system (KODE — Cinematic Ember)
 
-- Dark navy-slate everywhere (`--bg #0b0e17`) with fixed lavender/peach glows
-  behind the page (`body::before`), so frosted-glass panels (`.glass`,
-  `.glass-card`, `.chip-glass`) have something to blur.
-- Tech is lavender `#9d93ff`, Media is peach `#ffae8a`; accents use the
-  lavender-to-peach gradient (`--grad`). Main button: `.btn--grad`.
-- Type: Instrument Serif for headlines, Inter Tight for UI, Inter for body.
-  **Five font sizes only** (`--fs-display`, `--fs-title`, `--fs-lead`,
-  `--fs-body`, `--fs-small`); never add a raw `font-size` value.
-- Grays are all cool (blue-leaning). Status colours are tokens (`--ok`,
-  `--warn`, `--err`) in the same pastel family. Shadows use `--shadow` (indigo).
-- Every fade uses eased ("scrim") stops, never a two-stop linear fade.
-- Markers (label dots, the note dot) hang in the margin so text lines share one edge.
-- Shape language: square = Tech, circle = Media; the logo overlaps them.
-- A teammate will own the visual design later; keep tokens at the top of
-  `frontend/src/styles/global.css` so it is easy to restyle.
+- Brand: KODE, working monochrome geometric K mark; final vector and name clearance pending.
+- Manrope Variable for text, headings and UI; upright headings, no gradient type.
+- Obsidian #0C0C0C, Graphite #191919, Off-white #F5F4F0, Silver #969696, Ember #FF7849.
+- Keep legacy class names and five font-size tokens while migrating section by section.
+- Ember is a selective accent; retain scene-specific shading for readability.
+- Keep authentic photography and custom 3D; no generic AI-style imagery.
+- Hybrid 3D art direction: authored architecture, selective real-time animation,
+  and pre-rendered assets with static fallbacks. Full technical audit last.
 
 ## Page structure (UX)
 
@@ -126,7 +119,7 @@ pytest
 
 ## Open placeholders
 
-- [ ] Company name (`company.name`, then set `nameIsPlaceholder: false`; also `<title>` in `frontend/index.html`)
+- [x] Working company name: KODE (final clearance pending)
 - [ ] Business email, WhatsApp number (digits, international format), phone display, city
 - [ ] Social links (empty ones stay hidden)
 - [ ] Package starting prices (shown as "Price on request" until set)
@@ -194,9 +187,11 @@ pytest
   text, page heroes and label dots on one left edge, nothing wider than the
   screen at 320px.
 
+- **2026-12-30 (KODE redesign foundation)**: working KODE name, monochrome mark, Manrope, Cinematic Ember tokens and solid base surfaces. Existing 3D and navigation retained. Build and visual checks pending local dependency install.
+
 ## Next goals (website)
 
-1. Fill in the placeholders above, starting with the name and contact details.
+1. Install `@fontsource-variable/manrope`, build/test, then redesign hero and navigation with a readiness-aware loader. Keep the original scene until the new hybrid concept is proven.
 2. Check every page in a real browser (desktop and phone): the portal hero's
    camera walk, text readability over the 3D, and frame rate on low-end Android.
 3. Model signature props in Blender (for example the glass block and lens, or

@@ -1,8 +1,8 @@
 {
   "_readme": "Single source of truth for the website's content. The React frontend renders it and the FastAPI assistant answers from it. Values containing __PLACEHOLDER__ (or flagged with isPlaceholder) still need real content; see CLAUDE.md.",
   "company": {
-    "name": "Company Name",
-    "nameIsPlaceholder": true,
+    "name": "KODE",
+    "nameIsPlaceholder": false,
     "tagline": "A digital agency for tech and media",
     "description": "A digital agency for brands that want to be noticed. We build websites, apps and AI tools, and we make the photo and video that fill them, so your product and your content come from one team.",
     "statement": "We're a digital agency that builds websites, apps and AI tools, and makes the photos and films that fill them. One team and one plan, so your brand looks as good as it works.",
@@ -28,7 +28,7 @@
     {
       "id": "tech",
       "name": "Tech",
-      "color": "#9d93ff",
+      "color": "#f5f4f0",
       "short": "Websites, apps, AI and automation",
       "headline": "Software that does real work for your business.",
       "intro": "We design and build websites, web apps and mobile apps, and we plug AI and automation into the way you already work. Clean code, clear timelines, and you own everything we ship.",
@@ -120,7 +120,7 @@
     {
       "id": "media",
       "name": "Media",
-      "color": "#ffae8a",
+      "color": "#ff7849",
       "short": "Photography, video and social content",
       "headline": "Photo and video that make people stop scrolling.",
       "intro": "Brands, products and people. We plan the shoot, capture it properly and edit it into content you can use straight away, from campaign photos to short reels for every platform.",

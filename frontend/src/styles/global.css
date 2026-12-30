@@ -1,46 +1,38 @@
 /*
- * Global styles and design tokens.
- *
- * Design direction ("dusk glass"): the whole site sits in a deep navy-slate
- * dusk. Soft lavender and peach light glows behind everything, and content
- * floats on frosted-glass panels. Headlines are set in an elegant serif
- * (Instrument Serif) with a lavender-to-peach gradient on the accent words;
- * body text is Inter. Tech is lavender, Media is peach.
- *
- * Glass only looks premium when there is something to blur behind it, so the
- * page background carries fixed colour glows (see body::before).
- * Everything themable lives in :root.
+ * KODE — Cinematic Ember. Solid neutral surfaces, upright Manrope and a
+ * restrained warm accent. Existing scene-specific shading is preserved.
+ * Legacy class and token names stay in place while we redesign section by section.
  */
 
 :root {
   color-scheme: dark;
 
   /* surfaces */
-  --bg: #0b0e17;
-  --bg-2: #0f1320;
-  --night: #0b0e17;
+  --bg: #0c0c0c;
+  --bg-2: #191919;
+  --night: #0c0c0c;
 
   /* text */
-  --text: #eef0f6;
-  --text-2: #c2c6d3;
-  --muted: #8b91a5;
+  --text: #f5f4f0;
+  --text-2: #c7c5bf;
+  --muted: #969696;
 
   /* lines and glass */
   --line: rgb(255 255 255 / 0.09);
   --line-strong: rgb(255 255 255 / 0.18);
-  --glass: rgb(255 255 255 / 0.055);
-  --glass-2: rgb(255 255 255 / 0.09);
-  --glass-border: rgb(255 255 255 / 0.13);
-  --blur: 18px;
+  --glass: rgb(25 25 25 / 0.88);
+  --glass-2: rgb(38 38 38 / 0.9);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --blur: 12px;
 
   /* brand */
-  --tech: #9d93ff;
-  --media: #ffae8a;
-  --grad: linear-gradient(100deg, #b4acff 0%, #dcb2e2 48%, #ffc3a2 100%);
-  --grad-soft: linear-gradient(100deg, rgb(180 172 255 / 0.18), rgb(255 195 162 / 0.18));
-  --focus: #b4acff;
-  /* shadows are tinted deep indigo, not black, so they sit in the dusk colours */
-  --shadow: 8 6 30;
+  --tech: #f5f4f0;
+  --media: #ff7849;
+  --grad: linear-gradient(#ff7849, #ff7849);
+  --grad-soft: linear-gradient(rgb(255 120 73 / 0.12), rgb(255 120 73 / 0.12));
+  --focus: #ff7849;
+  /* Neutral shadows. */
+  --shadow: 0 0 0;
 
   /* status colours: pastel, same lightness as the lavender/peach brand colours */
   --ok: 143 224 196;   /* mint */
@@ -54,14 +46,14 @@
   --fs-body: 1rem;                            /* body, buttons, nav, form fields */
   --fs-small: 0.8125rem;                      /* labels, kickers, badges, captions */
 
-  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --font-display: var(--font-serif);
-  --font-ui: 'Inter Tight Variable', 'Inter Variable', system-ui, sans-serif;
-  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Manrope Variable', system-ui, sans-serif;
+  --font-display: 'Manrope Variable', system-ui, sans-serif;
+  --font-ui: 'Manrope Variable', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', system-ui, sans-serif;
 
   /* layout */
-  --radius: 24px;
-  --radius-sm: 14px;
+  --radius: 12px;
+  --radius-sm: 8px;
   --container: 1240px;
   --gutter: clamp(18px, 4vw, 40px);
   --section: clamp(80px, 11vw, 148px);
@@ -97,19 +89,6 @@ body {
   overflow-x: clip;
 }
 
-/* Fixed colour glows behind the whole page: what the glass panels blur. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(42vmax 34vmax at 88% 8%, rgb(157 147 255 / 0.160) 0.0%, rgb(157 147 255 / 0.118) 11.8%, rgb(157 147 255 / 0.087) 21.1%, rgb(157 147 255 / 0.061) 29.1%, rgb(157 147 255 / 0.044) 35.0%, rgb(157 147 255 / 0.031) 40.3%, rgb(157 147 255 / 0.020) 45.3%, rgb(157 147 255 / 0.012) 49.7%, rgb(157 147 255 / 0.007) 53.4%, rgb(157 147 255 / 0.003) 56.4%, rgb(157 147 255 / 0.001) 59.0%, rgb(157 147 255 / 0.000) 60.9%, rgb(157 147 255 / 0.000) 62.0%),
-    radial-gradient(40vmax 34vmax at 6% 58%, rgb(255 174 138 / 0.110) 0.0%, rgb(255 174 138 / 0.081) 11.8%, rgb(255 174 138 / 0.060) 21.1%, rgb(255 174 138 / 0.042) 29.1%, rgb(255 174 138 / 0.031) 35.0%, rgb(255 174 138 / 0.021) 40.3%, rgb(255 174 138 / 0.014) 45.3%, rgb(255 174 138 / 0.008) 49.7%, rgb(255 174 138 / 0.005) 53.4%, rgb(255 174 138 / 0.002) 56.4%, rgb(255 174 138 / 0.001) 59.0%, rgb(255 174 138 / 0.000) 60.9%, rgb(255 174 138 / 0.000) 62.0%),
-    radial-gradient(46vmax 30vmax at 62% 104%, rgb(110 124 255 / 0.120) 0.0%, rgb(110 124 255 / 0.089) 11.8%, rgb(110 124 255 / 0.065) 21.1%, rgb(110 124 255 / 0.046) 29.1%, rgb(110 124 255 / 0.033) 35.0%, rgb(110 124 255 / 0.023) 40.3%, rgb(110 124 255 / 0.015) 45.3%, rgb(110 124 255 / 0.009) 49.7%, rgb(110 124 255 / 0.005) 53.4%, rgb(110 124 255 / 0.003) 56.4%, rgb(110 124 255 / 0.001) 59.0%, rgb(110 124 255 / 0.000) 60.9%, rgb(110 124 255 / 0.000) 62.0%),
-    var(--bg);
-}
 
 img,
 svg,
@@ -143,8 +122,8 @@ button {
 
 /* Selected text and highlights stand out clearly against the dusk background. */
 ::selection {
-  background: #b4acff;
-  color: #0b0e17;
+  background: #ff7849;
+  color: #0c0c0c;
 }
 
 /* Code and numbers: slashed zeros so 0 never reads as O. */
@@ -172,7 +151,8 @@ h4 {
 h1,
 h2 {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  font-weight: 750;
+  letter-spacing: -0.045em;
   line-height: 0.98;
 }
 
@@ -197,12 +177,12 @@ p {
   text-wrap: pretty;
 }
 
-/* Accent words: italic serif with the dusk gradient. */
+/* Existing accent classes now use the upright brand typeface. */
 .serif,
 .accent {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: inherit;
   letter-spacing: -0.01em;
 }
 
@@ -234,7 +214,7 @@ h2 .serif,
   top: -60px;
   z-index: 100;
   background: #fff;
-  color: #0b0e17;
+  color: #0c0c0c;
   padding: 10px 16px;
   border-radius: 999px;
   transition: top 0.2s;
@@ -258,7 +238,7 @@ h2 .serif,
 
 .section--paper,
 .section--ink {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.0000) 0.0%, rgb(255 255 255 / 0.0052) 3.8%, rgb(255 255 255 / 0.0092) 6.8%, rgb(255 255 255 / 0.0124) 9.4%, rgb(255 255 255 / 0.0144) 11.3%, rgb(255 255 255 / 0.0161) 13.0%, rgb(255 255 255 / 0.0175) 14.6%, rgb(255 255 255 / 0.0185) 16.0%, rgb(255 255 255 / 0.0192) 17.2%, rgb(255 255 255 / 0.0196) 18.2%, rgb(255 255 255 / 0.0198) 19.0%, rgb(255 255 255 / 0.0200) 19.6%, rgb(255 255 255 / 0.0200) 20.0%, rgb(255 255 255 / 0.0200) 80.0%, rgb(255 255 255 / 0.0148) 83.8%, rgb(255 255 255 / 0.0108) 86.8%, rgb(255 255 255 / 0.0076) 89.4%, rgb(255 255 255 / 0.0056) 91.3%, rgb(255 255 255 / 0.0039) 93.0%, rgb(255 255 255 / 0.0025) 94.6%, rgb(255 255 255 / 0.0015) 96.0%, rgb(255 255 255 / 0.0008) 97.2%, rgb(255 255 255 / 0.0004) 98.2%, rgb(255 255 255 / 0.0002) 99.0%, rgb(255 255 255 / 0.0000) 99.6%, rgb(255 255 255 / 0.0000) 100.0%);
+  background: var(--bg-2);
 }
 
 .section-head {
@@ -343,7 +323,7 @@ h2 .serif,
 .glass,
 .glass-card {
   position: relative;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.03));
+  background: var(--glass);
   border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(1.4);
   backdrop-filter: blur(var(--blur)) saturate(1.4);
@@ -389,7 +369,7 @@ h2 .serif,
 }
 
 .chip-glass svg {
-  color: #ffc3a2;
+  color: #ff7849;
 }
 
 /* ---------- Buttons ---------- */
@@ -417,7 +397,7 @@ h2 .serif,
 
 .btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 34px -14px rgb(180 172 255 / 0.55);
+  box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.4);
 }
 
 .btn:active {
@@ -620,7 +600,7 @@ h2 .serif,
   height: 62px;
   padding: 0 8px 0 20px;
   border-radius: 999px;
-  background: rgb(14 17 28 / 0.55);
+  background: rgb(12 12 12 / 0.55);
   border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   backdrop-filter: blur(20px) saturate(1.5);
@@ -629,7 +609,7 @@ h2 .serif,
 }
 
 html[data-header='dark'] .site-header:not(.menu-open):not(.is-scrolled) .bar {
-  background: rgb(14 17 28 / 0.28);
+  background: rgb(12 12 12 / 0.28);
 }
 
 .brand {
@@ -818,8 +798,8 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgb(11 14 23 / 0.780) 0.0%, rgb(11 14 23 / 0.576) 11.8%, rgb(11 14 23 / 0.422) 21.1%, rgb(11 14 23 / 0.298) 29.1%, rgb(11 14 23 / 0.217) 35.0%, rgb(11 14 23 / 0.151) 40.3%, rgb(11 14 23 / 0.098) 45.3%, rgb(11 14 23 / 0.058) 49.7%, rgb(11 14 23 / 0.033) 53.4%, rgb(11 14 23 / 0.016) 56.4%, rgb(11 14 23 / 0.006) 59.0%, rgb(11 14 23 / 0.002) 60.9%, rgb(11 14 23 / 0.000) 62.0%),
-    linear-gradient(0deg, rgb(11 14 23 / 0.700) 0.0%, rgb(11 14 23 / 0.517) 6.8%, rgb(11 14 23 / 0.379) 12.2%, rgb(11 14 23 / 0.267) 16.9%, rgb(11 14 23 / 0.195) 20.3%, rgb(11 14 23 / 0.136) 23.4%, rgb(11 14 23 / 0.088) 26.3%, rgb(11 14 23 / 0.052) 28.9%, rgb(11 14 23 / 0.029) 31.0%, rgb(11 14 23 / 0.015) 32.8%, rgb(11 14 23 / 0.006) 34.3%, rgb(11 14 23 / 0.001) 35.4%, rgb(11 14 23 / 0.000) 36.0%);
+    linear-gradient(90deg, rgb(12 12 12 / 0.780) 0.0%, rgb(12 12 12 / 0.576) 11.8%, rgb(12 12 12 / 0.422) 21.1%, rgb(12 12 12 / 0.298) 29.1%, rgb(12 12 12 / 0.217) 35.0%, rgb(12 12 12 / 0.151) 40.3%, rgb(12 12 12 / 0.098) 45.3%, rgb(12 12 12 / 0.058) 49.7%, rgb(12 12 12 / 0.033) 53.4%, rgb(12 12 12 / 0.016) 56.4%, rgb(12 12 12 / 0.006) 59.0%, rgb(12 12 12 / 0.002) 60.9%, rgb(12 12 12 / 0.000) 62.0%),
+    linear-gradient(0deg, rgb(12 12 12 / 0.700) 0.0%, rgb(12 12 12 / 0.517) 6.8%, rgb(12 12 12 / 0.379) 12.2%, rgb(12 12 12 / 0.267) 16.9%, rgb(12 12 12 / 0.195) 20.3%, rgb(12 12 12 / 0.136) 23.4%, rgb(12 12 12 / 0.088) 26.3%, rgb(12 12 12 / 0.052) 28.9%, rgb(12 12 12 / 0.029) 31.0%, rgb(12 12 12 / 0.015) 32.8%, rgb(12 12 12 / 0.006) 34.3%, rgb(12 12 12 / 0.001) 35.4%, rgb(12 12 12 / 0.000) 36.0%);
   opacity: calc(1 - var(--p, 0) * 2.2);
 }
 
@@ -853,7 +833,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
   font-size: var(--fs-display);
   line-height: 0.95;
   letter-spacing: -0.03em;
-  text-shadow: 0 2px 40px rgb(11 14 23 / 0.5);
+  text-shadow: 0 2px 40px rgb(12 12 12 / 0.5);
 }
 
 .hero-copy h1 .accent > span {
@@ -931,7 +911,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 .stat strong {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-title);
   line-height: 1;
   justify-self: start;
@@ -1002,7 +982,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
   position: absolute;
   inset: auto 0 0 0;
   height: 30%;
-  background: linear-gradient(0deg, rgb(11 14 23 / 1.000) 0.0%, rgb(11 14 23 / 0.738) 19.0%, rgb(11 14 23 / 0.541) 34.0%, rgb(11 14 23 / 0.382) 47.0%, rgb(11 14 23 / 0.278) 56.5%, rgb(11 14 23 / 0.194) 65.0%, rgb(11 14 23 / 0.126) 73.0%, rgb(11 14 23 / 0.075) 80.2%, rgb(11 14 23 / 0.042) 86.1%, rgb(11 14 23 / 0.021) 91.0%, rgb(11 14 23 / 0.008) 95.2%, rgb(11 14 23 / 0.002) 98.2%, rgb(11 14 23 / 0.000) 100.0%);
+  background: linear-gradient(0deg, rgb(12 12 12 / 1.000) 0.0%, rgb(12 12 12 / 0.738) 19.0%, rgb(12 12 12 / 0.541) 34.0%, rgb(12 12 12 / 0.382) 47.0%, rgb(12 12 12 / 0.278) 56.5%, rgb(12 12 12 / 0.194) 65.0%, rgb(12 12 12 / 0.126) 73.0%, rgb(12 12 12 / 0.075) 80.2%, rgb(12 12 12 / 0.042) 86.1%, rgb(12 12 12 / 0.021) 91.0%, rgb(12 12 12 / 0.008) 95.2%, rgb(12 12 12 / 0.002) 98.2%, rgb(12 12 12 / 0.000) 100.0%);
   opacity: clamp(0, (var(--p, 0) - 0.55) * 3, 1);
   pointer-events: none;
 }
@@ -1016,7 +996,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
     gap: 18px;
   }
   .hero-shade {
-    background: linear-gradient(0deg, rgb(11 14 23 / 0.920) 0.0%, rgb(11 14 23 / 0.679) 13.3%, rgb(11 14 23 / 0.498) 23.8%, rgb(11 14 23 / 0.351) 32.9%, rgb(11 14 23 / 0.256) 39.5%, rgb(11 14 23 / 0.178) 45.5%, rgb(11 14 23 / 0.116) 51.1%, rgb(11 14 23 / 0.069) 56.1%, rgb(11 14 23 / 0.039) 60.3%, rgb(11 14 23 / 0.019) 63.7%, rgb(11 14 23 / 0.007) 66.6%, rgb(11 14 23 / 0.002) 68.7%, rgb(11 14 23 / 0.000) 70.0%);
+    background: linear-gradient(0deg, rgb(12 12 12 / 0.920) 0.0%, rgb(12 12 12 / 0.679) 13.3%, rgb(12 12 12 / 0.498) 23.8%, rgb(12 12 12 / 0.351) 32.9%, rgb(12 12 12 / 0.256) 39.5%, rgb(12 12 12 / 0.178) 45.5%, rgb(12 12 12 / 0.116) 51.1%, rgb(12 12 12 / 0.069) 56.1%, rgb(12 12 12 / 0.039) 60.3%, rgb(12 12 12 / 0.019) 63.7%, rgb(12 12 12 / 0.007) 66.6%, rgb(12 12 12 / 0.002) 68.7%, rgb(12 12 12 / 0.000) 70.0%);
   }
   .hero-copy { gap: 18px; }
   .hero-copy h1 { font-size: var(--fs-display); }
@@ -1073,7 +1053,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 }
 
 .mq-item.serif {
-  font-style: italic;
+  font-style: normal;
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1134,7 +1114,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 .value-card .num {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: var(--fs-lead);
   color: var(--muted);
 }
@@ -1232,7 +1212,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 .dcard h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-display);
   letter-spacing: -0.03em;
   line-height: 0.9;
@@ -1323,7 +1303,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 .combo h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-title);
   letter-spacing: -0.02em;
 }
@@ -1334,7 +1314,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 .combo-index {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: var(--fs-lead);
   color: var(--muted);
 }
@@ -1417,7 +1397,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 .work-card h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-lead);
   letter-spacing: -0.02em;
 }
@@ -1478,7 +1458,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
   counter-increment: step;
   border-radius: var(--radius);
   padding: clamp(22px, 2.6vw, 30px);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025));
+  background: var(--bg-2);
   border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(var(--blur));
   backdrop-filter: blur(var(--blur));
@@ -1487,7 +1467,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 .steps li::before {
   content: '0' counter(step);
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: var(--fs-display);
   line-height: 1;
   background: var(--grad);
@@ -1518,7 +1498,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
   gap: 22px;
   padding: 30px;
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025));
+  background: var(--bg-2);
   border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(var(--blur));
   backdrop-filter: blur(var(--blur));
@@ -1527,10 +1507,10 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 /* The featured package gets a gradient border. */
 .package--popular {
   background:
-    linear-gradient(180deg, rgb(30 30 52 / 0.92), rgb(22 22 38 / 0.92)) padding-box,
+    linear-gradient(var(--bg-2), var(--bg-2)) padding-box,
     var(--grad) border-box;
   border: 1px solid transparent;
-  box-shadow: 0 40px 90px -40px rgb(220 178 226 / 0.45);
+  box-shadow: 0 40px 90px -40px rgb(0 0 0 / 0.32);
 }
 
 .package .badge {
@@ -1548,7 +1528,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 .package h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-title);
   letter-spacing: -0.02em;
 }
@@ -1562,7 +1542,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 .package .price strong {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-title);
   line-height: 1.1;
   justify-self: start;
@@ -1596,7 +1576,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 .quote-card h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-title);
   letter-spacing: -0.02em;
 }
@@ -1773,7 +1753,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgb(11 14 23 / 0.850) 0.0%, rgb(11 14 23 / 0.627) 19.0%, rgb(11 14 23 / 0.460) 34.0%, rgb(11 14 23 / 0.325) 47.0%, rgb(11 14 23 / 0.236) 56.5%, rgb(11 14 23 / 0.165) 65.0%, rgb(11 14 23 / 0.107) 73.0%, rgb(11 14 23 / 0.064) 80.2%, rgb(11 14 23 / 0.036) 86.1%, rgb(11 14 23 / 0.018) 91.0%, rgb(11 14 23 / 0.007) 95.2%, rgb(11 14 23 / 0.002) 98.2%, rgb(11 14 23 / 0.000) 100.0%);
+  background: linear-gradient(90deg, rgb(12 12 12 / 0.850) 0.0%, rgb(12 12 12 / 0.627) 19.0%, rgb(12 12 12 / 0.460) 34.0%, rgb(12 12 12 / 0.325) 47.0%, rgb(12 12 12 / 0.236) 56.5%, rgb(12 12 12 / 0.165) 65.0%, rgb(12 12 12 / 0.107) 73.0%, rgb(12 12 12 / 0.064) 80.2%, rgb(12 12 12 / 0.036) 86.1%, rgb(12 12 12 / 0.018) 91.0%, rgb(12 12 12 / 0.007) 95.2%, rgb(12 12 12 / 0.002) 98.2%, rgb(12 12 12 / 0.000) 100.0%);
 }
 
 @keyframes drift {
@@ -1794,7 +1774,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 @media (max-width: 820px) {
   .cta-band { grid-template-columns: minmax(0, 1fr); }
-  .cta-band::before { background: linear-gradient(0deg, rgb(11 14 23 / 0.920) 0.0%, rgb(11 14 23 / 0.679) 19.0%, rgb(11 14 23 / 0.498) 34.0%, rgb(11 14 23 / 0.351) 47.0%, rgb(11 14 23 / 0.256) 56.5%, rgb(11 14 23 / 0.178) 65.0%, rgb(11 14 23 / 0.116) 73.0%, rgb(11 14 23 / 0.069) 80.2%, rgb(11 14 23 / 0.039) 86.1%, rgb(11 14 23 / 0.019) 91.0%, rgb(11 14 23 / 0.007) 95.2%, rgb(11 14 23 / 0.002) 98.2%, rgb(11 14 23 / 0.000) 100.0%); }
+  .cta-band::before { background: linear-gradient(0deg, rgb(12 12 12 / 0.920) 0.0%, rgb(12 12 12 / 0.679) 19.0%, rgb(12 12 12 / 0.498) 34.0%, rgb(12 12 12 / 0.351) 47.0%, rgb(12 12 12 / 0.256) 56.5%, rgb(12 12 12 / 0.178) 65.0%, rgb(12 12 12 / 0.116) 73.0%, rgb(12 12 12 / 0.069) 80.2%, rgb(12 12 12 / 0.039) 86.1%, rgb(12 12 12 / 0.019) 91.0%, rgb(12 12 12 / 0.007) 95.2%, rgb(12 12 12 / 0.002) 98.2%, rgb(12 12 12 / 0.000) 100.0%); }
 }
 
 /* ---------- Inner page heroes ---------- */
@@ -1927,7 +1907,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
   align-content: start;
   border-radius: var(--radius);
   padding: clamp(22px, 2.6vw, 32px);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025));
+  background: var(--bg-2);
   border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(var(--blur));
   backdrop-filter: blur(var(--blur));
@@ -1943,7 +1923,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 
 .service-card h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-title);
   letter-spacing: -0.02em;
 }
@@ -1985,7 +1965,7 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
 .info-card {
   border-radius: 28px;
   padding: clamp(22px, 4vw, 40px);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.03));
+  background: var(--glass);
   border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(1.4);
   backdrop-filter: blur(var(--blur)) saturate(1.4);
@@ -2039,9 +2019,9 @@ main > :first-child:not(.hero):not(.division-hero):not(.page-hero) {
   outline-offset: 2px;
 }
 .input:focus {
-  border-color: #b4acff;
+  border-color: #ff7849;
   background: rgb(8 10 18 / 0.6);
-  box-shadow: 0 0 0 4px rgb(180 172 255 / 0.18);
+  box-shadow: 0 0 0 4px rgb(255 120 73 / 0.18);
 }
 
 textarea.input {
@@ -2249,7 +2229,7 @@ select.input option {
   height: 26px;
   display: grid;
   place-items: center;
-  color: #ffc3a2;
+  color: #ff7849;
 }
 
 @media (max-width: 640px) {
@@ -2424,7 +2404,7 @@ select.input option {
   font-weight: 560;
 }
 
-.chat-suggest button:hover { border-color: #b4acff; }
+.chat-suggest button:hover { border-color: #ff7849; }
 
 .chat-form {
   display: flex;
@@ -2579,7 +2559,7 @@ html[data-header='dark'] .site-header:not(.menu-open) .nav-list a:not(.btn)[aria
 /* Phones: the copy sits over the portal, so hold a dark shade behind it, then ease it out. */
 @media (max-width: 980px), (max-aspect-ratio: 1/1) {
   .hero-shade {
-    background: linear-gradient(0deg, rgb(11 14 23 / 0.88) 0%, rgb(11 14 23 / 0.880) 60.0%, rgb(11 14 23 / 0.649) 67.6%, rgb(11 14 23 / 0.476) 73.6%, rgb(11 14 23 / 0.336) 78.8%, rgb(11 14 23 / 0.245) 82.6%, rgb(11 14 23 / 0.171) 86.0%, rgb(11 14 23 / 0.111) 89.2%, rgb(11 14 23 / 0.066) 92.1%, rgb(11 14 23 / 0.037) 94.4%, rgb(11 14 23 / 0.018) 96.4%, rgb(11 14 23 / 0.007) 98.1%, rgb(11 14 23 / 0.002) 99.3%, rgb(11 14 23 / 0.000) 100.0%);
+    background: linear-gradient(0deg, rgb(12 12 12 / 0.88) 0%, rgb(12 12 12 / 0.880) 60.0%, rgb(12 12 12 / 0.649) 67.6%, rgb(12 12 12 / 0.476) 73.6%, rgb(12 12 12 / 0.336) 78.8%, rgb(12 12 12 / 0.245) 82.6%, rgb(12 12 12 / 0.171) 86.0%, rgb(12 12 12 / 0.111) 89.2%, rgb(12 12 12 / 0.066) 92.1%, rgb(12 12 12 / 0.037) 94.4%, rgb(12 12 12 / 0.018) 96.4%, rgb(12 12 12 / 0.007) 98.1%, rgb(12 12 12 / 0.002) 99.3%, rgb(12 12 12 / 0.000) 100.0%);
   }
 }
 
@@ -2639,3 +2619,22 @@ html:has(.site-header.menu-open) .chat-launcher, html:has(.site-header.menu-open
 .scene-layer.is-ready { opacity: 1; }
 .hero-canvas .hero-still { position: absolute; inset: 0; }
 @media (max-width: 359px) { .hero-copy .chip-glass { white-space: normal; } }
+
+/* KODE foundation — full layouts and responsive typography follow in Phase 2. */
+.hero-copy h1 { font-weight: 800; line-height: 1.02; letter-spacing: -0.05em; }
+.hero-copy h1 .accent > span,
+h1 .serif, h2 .serif, .grad-text, .mq-item.serif, .steps li::before {
+  background: none;
+  color: var(--text);
+  padding-right: 0;
+}
+.mq-row--rev .mq-item.serif { color: transparent; }
+.hero-copy h1 .accent > span { color: var(--text); }
+.stat strong, .steps li::before { font-weight: 800; }
+.btn { border-radius: 8px; }
+.btn--light { --btn-bg: var(--text); --btn-fg: var(--bg); }
+.btn--grad { --btn-bg: #ff7849; --btn-fg: var(--bg); background: var(--btn-bg); }
+.btn--grad::before { display: none; }
+.glass-card::after { display: none; }
+.package--popular { box-shadow: none; }
+.brand { color: var(--text); font-weight: 800; letter-spacing: -0.035em; }
