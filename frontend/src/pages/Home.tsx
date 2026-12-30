@@ -1,6 +1,7 @@
 import { CtaBand, Faq, PackageCard, TechQuote, WorkCard } from '../components/Blocks';
 import { Arrow } from '../components/Icons';
 import { Hero } from '../components/Hero';
+import { IndustryNavigator } from '../components/IndustryNavigator';
 import { COMPANY, CONTENT, DIVISIONS } from '../lib/content';
 import { useReveal, useScrollToHash, useScrollWords, useTitle } from '../lib/hooks';
 import { Link } from '../lib/router';
@@ -62,6 +63,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <IndustryNavigator />
       <Marquee />
       <Statement />
 

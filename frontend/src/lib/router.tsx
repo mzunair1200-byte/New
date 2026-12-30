@@ -9,11 +9,12 @@
  * Pages link with <Link to="/tech">; the mode decides how the URL looks.
  */
 import { scrollToTop } from './scroll';
+import { INDUSTRY_ROUTES, type IndustryPageId } from './industries';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type AnchorHTMLAttributes, type ReactNode } from 'react';
 
-export type PageId = 'home' | 'tech' | 'media' | 'work' | 'packages' | 'about' | 'contact' | 'notfound';
+export type PageId = 'home' | 'tech' | 'media' | 'work' | 'packages' | 'about' | 'contact' | 'notfound' | IndustryPageId;
 
-const PAGES: PageId[] = ['tech', 'media', 'work', 'packages', 'about', 'contact'];
+const PAGES: PageId[] = ['tech', 'media', 'work', 'packages', 'about', 'contact', ...INDUSTRY_ROUTES];
 const MODE = import.meta.env.VITE_ROUTER === 'hash' ? 'hash' : 'path';
 /** "path" or "hash" (see the comment at the top). */
 export const ROUTER_MODE: 'path' | 'hash' = MODE;
@@ -39,7 +40,7 @@ function readLocation(): Location {
   }
   let path = window.location.pathname;
   if (BASE && path.startsWith(BASE)) path = path.slice(BASE.length);
-  const name = path.replace(/^\/+|\/+$/g, '').replace(/index\.html$/, '');
+  const name = path.replace(/^\/+|\/+$/g, '').replace(/(?:^|\/)index\.html$/, '').replace(/\/+$/, '');
   return { page: pageFromName(name), params: new URLSearchParams(window.location.search) };
 }
 

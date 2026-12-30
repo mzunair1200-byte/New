@@ -1,5 +1,5 @@
 /**
- * Exercise the loading lifecycle without a real GPU. PortalScene is mocked
+ * Exercise the loading lifecycle without a real GPU. MonolithScene is mocked
  * so readiness is completely controlled, not based on a timed animation.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -20,7 +20,7 @@ vi.mock('../lib/scroll', () => ({
   scrollToTop: vi.fn(),
   scrollToId: vi.fn(),
 }));
-vi.mock('../three/PortalScene', () => ({
+vi.mock('../three/MonolithScene', () => ({
   default: ({ onReady }: { onReady: () => void }) =>
     <button type="button" onClick={onReady}>Mock scene ready</button>,
 }));
@@ -51,6 +51,17 @@ describe('hero scene readiness', () => {
     expect(hero.querySelector('.hero-ui')?.hasAttribute('inert')).toBe(false);
     expect(hero.querySelector('.scene-layer.is-ready')).toBeTruthy();
     expect(hero.classList.contains('hero--static')).toBe(false);
+  });
+
+  it('does not mistake an early scroll inside the pinned hero for readiness', () => {
+    const hero = renderHero();
+    vi.spyOn(hero, 'getBoundingClientRect').mockReturnValue({
+      x: 0, y: -80, top: -80, bottom: 1600, left: 0, right: 1200,
+      width: 1200, height: 1680, toJSON: () => ({}),
+    });
+    fireEvent.scroll(window);
+    expect(screen.getByRole('status').textContent).toContain('Preparing experience');
+    expect(hero.classList.contains('hero--loading')).toBe(true);
   });
 
   it('immediately uses the still when visitors skip 3D', () => {

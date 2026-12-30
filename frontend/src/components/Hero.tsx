@@ -1,5 +1,5 @@
 /**
- * Cinematic landing: a concise introduction over the existing pinned portal.
+ * Cinematic landing: a concise introduction over the KODE Monolith.
  * The still is always present; WebGL is an enhancement.
  */
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
@@ -10,15 +10,19 @@ import { hasWebGL, prefersReducedMotion } from '../lib/webgl';
 import { asset, detectQuality, type Quality } from '../three/quality';
 import { Arrow } from './Icons';
 import { LogoMark } from './Logo';
+import { chapterAt, MonolithStory, type MonolithChapter } from './MonolithStory';
 import { SectionLink } from './SectionLink';
+import { SpatialStory } from './SpatialStory';
+import { spatialChapterAt } from '../three/spatialTimeline';
 
 const PortalScene = lazy(() => import('../three/PortalScene'));
+const MonolithScene = lazy(() => import('../three/MonolithScene'));
 
 // This is a safety ceiling, not a minimum wait or a fabricated progress bar.
 export const SCENE_TIMEOUT_MS = 8000;
-// One short mechanical open-and-close cycle on a fast load. Later cycles
-// only play if the real scene is still preparing.
-export const INTRO_ENTRANCE_MS = 1100;
+// Keep the entrance short on a fast connection. The mechanical loop can
+// continue while the real scene prepares, but never holds it unnecessarily.
+export const INTRO_ENTRANCE_MS = 650;
 type SceneState = 'pending' | 'loading' | 'ready' | 'static';
 
 class SceneBoundary extends Component<{ fallback: ReactNode; onFailure: () => void; children: ReactNode }, { failed: boolean }> {
@@ -54,11 +58,19 @@ function resetIntroMark(event: ReactPointerEvent<HTMLDivElement>) {
   }
 }
 
-function Still() {
-  return <img className="hero-still" src={asset('renders/portal.webp')} alt="" width={1600} height={1000} fetchPriority="high" />;
+function Still({ monolith }: { monolith: boolean }) {
+  return <img className="hero-still" src={asset(monolith ? 'renders/kode-monolith.webp' : 'renders/portal.webp')} alt="" width={1600} height={1000} fetchPriority="high" />;
 }
 
 export function Hero() {
+  // The approved Monolith is now the home hero. The previous portal is
+  // deliberately retained as a comparison/fallback preview.
+  const [monolith] = useState(() => new URLSearchParams(window.location.search).get('scene') !== 'portal');
+  // The approved spatial experience is the default; retain the previous
+  // chapter-based story for comparison and art direction.
+  const [classicRequested] = useState(() => new URLSearchParams(window.location.search).get('experience') === 'classic');
+  const spatial = monolith && !classicRequested;
+  const spatialSurface = useRef<HTMLDivElement>(null);
   const [sceneState, setSceneState] = useState<SceneState>('pending');
   const [quality, setQuality] = useState<Quality>('low');
   // Only introduce the brand at the top of the home page, not on a deep link
@@ -72,6 +84,9 @@ export function Hero() {
   const headline = useRef<HTMLHeadingElement>(null);
   const loader = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
+  const [chapter, setChapter] = useState<MonolithChapter>('intro');
+  const chapterRef = useRef<MonolithChapter>('intro');
+  const renderRequest = useRef<(() => void) | null>(null);
   const [stickyRef, inView] = useInView<HTMLDivElement>('0px');
   const isStatic = sceneState === 'static';
   const isLoading = sceneState === 'loading';
@@ -122,16 +137,19 @@ export function Hero() {
     if (ready && introPlayed && !introDismissed) finishIntro();
   }, [ready, introPlayed, introDismissed, finishIntro]);
 
-  // A visitor who starts navigating or scrolling before readiness is never
-  // trapped behind the entrance. The still remains while the scene prepares.
+  // Do not give visitors a false "ready" state just because they scroll
+  // while the model is preparing. The intro is still skippable, and jumping
+  // beyond the pinned hero dismisses it so section links never trap visitors.
   useEffect(() => {
     if (introDismissed) return;
     const onScroll = () => {
-      if ((section.current?.getBoundingClientRect().top ?? 0) < -24) finishIntro();
+      const rect = section.current?.getBoundingClientRect();
+      if (rect && (rect.bottom < window.innerHeight * 0.25 ||
+        (ready && rect.top < -24))) finishIntro();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [introDismissed, finishIntro]);
+  }, [introDismissed, finishIntro, ready]);
 
   // Never leave the brand waiting indefinitely for a slow shader, network
   // request or unavailable render loop. The still becomes the final hero.
@@ -154,9 +172,18 @@ export function Hero() {
       const stickyHeight = el.querySelector('.hero-sticky')?.getBoundingClientRect().height ?? window.innerHeight;
       const total = rect.height - stickyHeight;
       const p = isStatic ? 0 : Math.min(1, Math.max(0, -rect.top / Math.max(1, total)));
+      const changed = Math.abs(p - progress.current) > 0.000001;
       progress.current = p;
+      // The Monolith draws on demand: invalidate from the same update that
+      // writes progress. This avoids a separate scroll listener/RAF race.
+      if (changed) renderRequest.current?.();
       el.style.setProperty('--p', p.toFixed(4));
-      el.dataset.copyHidden = String(p >= 0.32);
+      const nextChapter = monolith ? (spatial ? spatialChapterAt(p) : chapterAt(p)) : 'intro';
+      if (chapterRef.current !== nextChapter) {
+        chapterRef.current = nextChapter;
+        setChapter(nextChapter);
+      }
+      el.dataset.copyHidden = String(p >= (spatial ? 0.14 : monolith ? 0.26 : 0.32));
       document.documentElement.dataset.header = rect.bottom > 80 ? 'dark' : 'light';
     };
     const onScroll = () => {
@@ -171,28 +198,46 @@ export function Hero() {
       if (frame) cancelAnimationFrame(frame);
       document.documentElement.dataset.header = 'light';
     };
-  }, [isStatic]);
+  }, [isStatic, monolith, spatial]);
+
+  // Trigger one draw after the projected HTML mounts. This also handles
+  // restored scroll positions, where no new wheel event is guaranteed.
+  useEffect(() => {
+    if (spatial && ready && !showIntro) renderRequest.current?.();
+  }, [spatial, ready, showIntro]);
+
+  const navigateSpatial = useCallback((p: number) => {
+    const el = section.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const height = el.querySelector('.hero-sticky')?.getBoundingClientRect().height ?? window.innerHeight;
+    window.scrollTo({ top: window.scrollY + rect.top + Math.max(0, rect.height - height) * p, behavior: 'smooth' });
+  }, []);
 
   return (
-    <section ref={section} id="home" className={`hero${isStatic ? ' hero--static' : ''}${isLoading ? ' hero--loading' : ''}${showIntro ? ' hero--intro' : ''}`} aria-label="Introduction">
+    <section ref={section} id="home" className={`hero${isStatic ? ' hero--static' : ''}${isLoading ? ' hero--loading' : ''}${showIntro ? ' hero--intro' : ''}${monolith ? ' hero--monolith' : ''}${spatial ? ' hero--spatial' : ''}`} aria-label="Introduction">
       <div ref={stickyRef} className="hero-sticky">
         <div className="hero-canvas">
           {/* The still stays underneath; the live scene fades in over it once it has drawn (no flash). */}
-          <Still />
+          <Still monolith={monolith} />
           {(isLoading || ready) && (
             <div className={`scene-layer${ready ? ' is-ready' : ''}`}>
               <SceneBoundary fallback={null} onFailure={useStill}>
                 <Suspense fallback={null}>
                   {/* Always let the first frames render, even if an intersection
                       callback temporarily reports the sticky hero as offscreen. */}
-                  <PortalScene progress={progress} paused={ready && !inView} quality={quality} onReady={onSceneReady} />
+                  {monolith ? (
+                    <MonolithScene progress={progress} renderRequest={renderRequest} paused={ready && !inView} quality={quality} onReady={onSceneReady} spatialSurface={spatial ? spatialSurface : undefined} />
+                  ) : (
+                    <PortalScene progress={progress} paused={ready && !inView} quality={quality} onReady={onSceneReady} />
+                  )}
                 </Suspense>
               </SceneBoundary>
             </div>
           )}
         </div>
         <div className="hero-shade" aria-hidden="true" />
-        <div className="container hero-ui" inert={showIntro}>
+        <div className="container hero-ui" inert={showIntro || (monolith && ready && chapter !== 'intro')}>
           <div className="hero-copy">
             <p className="hero-eyebrow">{CONTENT.hero.eyebrow}</p>
             <h1 ref={headline} tabIndex={-1}>
@@ -213,6 +258,9 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-fade" aria-hidden="true" />
+        {monolith && ready && !showIntro && (spatial
+          ? <SpatialStory chapter={chapter} surface={spatialSurface} onNavigate={navigateSpatial} />
+          : <MonolithStory chapter={chapter} />)}
         {/* The entrance covers only the first hero viewport. Header links,
             scrolling and the explicit skip control remain available. */}
         <div
@@ -248,8 +296,8 @@ export function Hero() {
         {/* The hero is pinned for a couple of screens; this lets visitors (and keyboard users) jump past it. */}
         {!isStatic && (
           <div className="container hero-bottom" inert={showIntro}>
-            <SectionLink id="about" className="story-skip">
-              Skip intro <span aria-hidden="true">↓</span>
+            <SectionLink id={monolith ? 'industries' : 'about'} className="story-skip">
+              {monolith ? 'Skip to content' : 'Skip intro'} <span aria-hidden="true">↓</span>
             </SectionLink>
           </div>
         )}

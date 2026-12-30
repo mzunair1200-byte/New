@@ -35,6 +35,13 @@ const ROUTES: [string, RegExp][] = [
   ['/packages', /Simple packages/],
   ['/about', /Two crafts, one team/],
   ['/contact', /Tell us what you are planning/],
+  ['/industries/healthcare', /Care, connected/],
+  ['/industries/fintech', /Clarity in every transaction/],
+  ['/industries/ai-saas', /Intelligence at work/],
+  ['/industries/enterprise', /Operations, in sync/],
+  ['/industries/ecommerce', /From discovery to delivery/],
+  ['/industries/healthcare/index.html', /Care, connected/],
+  ['/industries/not-real', /This page doesn't exist/],
   ['/nope', /This page doesn't exist/],
 ];
 
@@ -54,6 +61,31 @@ describe('pages', () => {
     expect(hero.querySelector('a[href="/#work"]')).toBeTruthy();
   });
 
+  it('uses the Monolith by default and retains the portal preview', () => {
+    render(<App />);
+    const home = screen.getByRole('region', { name: 'Introduction' });
+    expect(home.classList.contains('hero--monolith')).toBe(true);
+    expect(home.classList.contains('hero--spatial')).toBe(true);
+    expect(home.classList.contains('hero--static')).toBe(true);
+    expect(home.querySelector('.hero-still')?.getAttribute('src')).toContain('kode-monolith.webp');
+    cleanup();
+    history.replaceState(null, '', '/?scene=portal');
+    render(<App />);
+    const preview = screen.getByRole('region', { name: 'Introduction' });
+    expect(preview.classList.contains('hero--monolith')).toBe(false);
+    expect(preview.classList.contains('hero--spatial')).toBe(false);
+    expect(preview.classList.contains('hero--static')).toBe(true);
+    expect(preview.querySelector('.hero-still')?.getAttribute('src')).toContain('portal.webp');
+  });
+
+  it('retains the previous Monolith chapter experience as a comparison preview', () => {
+    history.replaceState(null, '', '/?experience=classic');
+    render(<App />);
+    const hero = screen.getByRole('region', { name: 'Introduction' });
+    expect(hero.classList.contains('hero--monolith')).toBe(true);
+    expect(hero.classList.contains('hero--spatial')).toBe(false);
+  });
+
   it('navigates client-side to a division page', () => {
     render(<App />);
     act(() => {
@@ -67,6 +99,7 @@ describe('pages', () => {
     history.replaceState(null, '', '/about');
     render(<App />);
     const nav = screen.getByRole('navigation', { name: 'Main' });
+    expect(screen.getByRole('link', { name: 'Industries' }).getAttribute('href')).toBe('/#industries');
     const work = Array.from(nav.querySelectorAll('a')).find((a) => a.textContent === 'Work')!;
     expect(work.getAttribute('href')).toBe('/#work');
     act(() => {
@@ -74,7 +107,7 @@ describe('pages', () => {
     });
     expect(window.location.pathname).toBe('/');
     expect(window.location.hash).toBe('#work');
-    for (const id of ['about', 'services', 'work', 'process', 'packages', 'faq']) {
+    for (const id of ['industries', 'about', 'services', 'work', 'process', 'packages', 'faq']) {
       expect(document.getElementById(id)).toBeTruthy();
     }
   });

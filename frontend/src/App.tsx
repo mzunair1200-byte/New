@@ -3,12 +3,14 @@ import { ChatWidget } from './components/ChatWidget';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { COMPANY } from './lib/content';
+import { industryForRoute } from './lib/industries';
 import { RouterProvider, useRouter } from './lib/router';
 import { startSmoothScroll } from './lib/scroll';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Division from './pages/Division';
 import Home from './pages/Home';
+import IndustryPage from './pages/IndustryPage';
 import NotFound from './pages/NotFound';
 import Packages from './pages/Packages';
 import Work from './pages/Work';
@@ -18,6 +20,8 @@ const SHOW_PREVIEW_BANNER = (import.meta.env.DEV || import.meta.env.MODE === 'ar
 
 function Page() {
   const { page } = useRouter();
+  const industry = industryForRoute(page);
+  if (industry) return <IndustryPage key={industry.id} industry={industry} />;
   switch (page) {
     case 'home':
       return <Home />;

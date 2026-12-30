@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { INDUSTRY_ROUTES } from './src/lib/industries';
 
 /** Description used by the Claude artifact preview (only injected into the preview build). */
 const PREVIEW_SEARCH =
@@ -20,7 +21,7 @@ function previewMeta(enabled: boolean): Plugin {
 }
 
 /** Routes that get their own index.html, so any static host can serve deep links. */
-const ROUTES = ['tech', 'media', 'work', 'packages', 'about', 'contact'];
+const ROUTES = ['tech', 'media', 'work', 'packages', 'about', 'contact', ...INDUSTRY_ROUTES];
 
 /**
  * After a normal (path-routed) build, copy index.html into every route folder

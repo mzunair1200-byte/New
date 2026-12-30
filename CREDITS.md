@@ -4,6 +4,8 @@ Everything below allows commercial use.
 
 ## 3D
 
+- **KODE Monolith**: original architectural geometry, procedurally authored stone texture, and Blender still rendered specifically for this project by the KODE development workflow. Source: `scripts/create_monolith.py`. No external geometry, images or HDRIs. Assets: `frontend/public/models/kode-monolith.glb` and `frontend/public/renders/kode-monolith.webp`.
+
 - **Objects** (glass block, lens): built in code for this project
   (`frontend/src/three/models/`). Owned by the company. The still renders in
   `frontend/public/renders/` are made from them.

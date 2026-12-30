@@ -27,12 +27,13 @@ frontend/                React 19 + TypeScript + Vite
   src/three/             All 3D code (lazy-loaded, separate "three" chunk)
     models/              Hand-built glass objects: GlassCube (Tech), Lens (Media)
     models/Replaceable.tsx  Drop-in swap for a real .glb model (see public/models/README.md)
-    PortalScene.tsx      Landing hero: round portal in a concrete wall, sunset sky shader, figure, camera walks in on scroll
+    MonolithScene.tsx    Default 3D hero: K-shaped architecture opens as the camera moves through
+    PortalScene.tsx      Original sunset/portal, still available via /?scene=portal
     FocusScene.tsx       One object on a division page (drag to rotate on desktop)
     Glass.tsx            Glass material (transmission) + Lightformer "photo studio" lighting
     Backdrop.tsx         Giant 3D serif words, soft glows, dust
     Effects.tsx, quality.ts  Bloom/vignette, high/low quality tiers
-  src/components/        Header (section nav), Hero (pinned portal hero), SectionLink, Stage (division 3D + fallback), ChatWidget, Blocks
+  src/components/        Header (section nav), Hero (pinned Monolith hero), SectionLink, Stage (division 3D + fallback), ChatWidget, Blocks
   src/pages/             Home, Division (tech/media), Work, Packages, About, Contact, NotFound
   src/styles/global.css  Design tokens and all styles
   src/test/              Vitest smoke tests
@@ -85,11 +86,11 @@ pytest
 
 ## 3D (how it works)
 
-- **Landing hero** (`PortalScene.tsx` + `Hero.tsx`): a round portal cut into an
-  extruded concrete wall (procedural canvas texture), a sky plane with a small
-  GLSL shader (sunset gradient, sun, fbm clouds), a figure on steps, a low sun
-  casting the figure's shadow onto a reflective floor. Scroll walks the camera
-  toward the portal. Still render: `public/renders/portal.webp` (fallback).
+- **Landing hero** (`MonolithScene.tsx` + `Hero.tsx`): Blender-authored
+  K-shaped stone sculpture with three movable slabs, an ember-lit architectural
+  opening, and a linked camera path. The static fallback is
+  `public/renders/kode-monolith.webp`. The previous sunset/portal scene remains
+  available through `/?scene=portal`, with its own still (`portal.webp`).
 - **Division pages**: glass block with 27 glowing data cubes (Tech) and a
   camera lens (Media), `FocusScene.tsx`. Stills in `public/renders/{tech,media,both}.webp`
   (lavender/peach). The still always sits under the canvas and the canvas
@@ -199,10 +200,16 @@ pytest
 
 - **2026-12-30 (mechanical K loop)**: the three pieces open, rotate independently during a slight perspective orbit and reform into the original mark. The first complete loop takes 1 second to settle; a 1100ms entrance minimum permits a complete reveal on fast loads. Remaining cycles pause on exit, pointer feedback remains independent. No new packages. Dev-only preview and the eight-second fallback retained.
 
+- **2026-12-30 (Monolith prototype)**: original Blender-authored, three-piece K architecture, embedded texture and matching still; separately lazy-loaded R3F scene with linked slab opening and camera fly-through. Opt in via `/?scene=monolith`; the sunset remains default. No additional runtime dependencies. Compare framing, lighting, first-load reliability and FPS before switching.
+
+- **2026-12-30 (Monolith approved)**: owner confirmed the Monolith works well on their website. Switched it to the default home hero; the original sunset stays at `/?scene=portal`. No scene, camera, asset or dependency changes.
+
+- **2026-12-30 (Monolith responsiveness)**: real readiness no longer dismisses on an early scroll, short 650ms minimum entrance, GLB preloaded with the lazy scene, demand rendering driven by Hero's progress update, direct camera/slab synchronization (no duplicate damping), fixed lower DPR and shadow size, smaller environment capture and shadow refresh only on slab movement. Original portal remains unchanged. Cold load and visual comparison pending on owner's PC.
+
 ## Next goals (website)
 
-1. Build/test the readiness loader on a cold load, then prototype the hybrid architectural scene; keep the portal until the replacement is proven.
-2. Check every page in a real browser (desktop and phone): the portal hero's
+1. Redesign the homepage content that follows the hero: services, dedicated industries, verified proof and selected work.
+2. Check every page in a real browser (desktop and phone): the Monolith hero's
    camera walk, text readability over the 3D, and frame rate on low-end Android.
 3. Model signature props in Blender (for example the glass block and lens, or
    new ones), export as .glb and swap them in via `Replaceable.tsx`.
@@ -216,3 +223,40 @@ pytest
 9. SEO: pre-render pages (or move to a framework with SSR), sitemap, OG image.
 10. Analytics and a cookie-free visitor counter.
 11. Deploy (frontend static host + backend container), only after the owner approves.
+
+### KODE phase 3A — Monolith story
+- Three HTML chapters share the exact camera progress: Technology (26–50%), Media (50–74%), Work (74–100%). These consume existing division services and real non-placeholder portfolio items. No fabricated work or metrics.
+- The pinned duration is 325 viewport heights in percent (320 on mobile) to allow the content to be read; skip navigation remains available, and static/reduced-motion/portal alternatives keep their previous layout.
+- No new GLB, library, texture, or second render loop. The optional work cover is lazy-loaded only when that chapter appears. Test the timing, camera composition and readability on the owner's desktop and mobile before further art direction.
+
+### KODE phase 3B — spatial prototype (opt-in)
+- Compare `/?experience=spatial` to the current default `/`. The original portal preview is also retained.
+- A longer reversible scroll timeline maps to the approved path, with stationary viewing ranges for Technology, Media and Work. Station navigation jumps to each viewing range without trapping the scroll.
+- Three world-space planes are projected through the actual camera into ordinary interactive HTML. No extra canvas, GLB, textures, 3D text font assets or continuous frame loop; desktop uses the projective matrix, narrow and short viewports use a readable bottom exhibit.
+- Service buttons reveal actual service summaries. Work uses real, non-placeholder projects; if none exist the existing KODE studio experiment is labeled as such, not presented as client work.
+- This is a prototype: validate projected framing, legibility, chapter movement, scroll behavior and cold-load performance locally before making it default.
+
+### KODE phase 3B approved — spatial experience default
+- Owner approved the spatial prototype locally. The root homepage now defaults to the spatial experience; `/?experience=spatial` remains compatible, `/?experience=classic` shows Phase 3A, and `/?scene=portal` retains the old sunset.
+- This change only switches the default. It does not alter camera timing, projection, assets, rendering, loader, or service interactions.
+
+### KODE phase 3B refinement — continuous camera and chapter progress
+- Camera moves throughout every forward scroll, gently drifting near the exhibit instead of holding. Monotone cubic interpolation preserves exact navigation target frames, continuous velocity, reverse scroll and the original camera route.
+- The projected exhibit border and persistent chapter-navigation rails indicate actual scroll distance through the chapter. No timer or automatic movement when the visitor is idle.
+- Real work is showcased only when verified non-placeholder items exist. Otherwise the final exhibit is a contact invitation, not the KODE website presented as a client project.
+
+### KODE phase 4A — Healthcare industry
+- First industry section immediately follows the Monolith. Warm paper surfaces contrast the dark opening; Industries navigation and the Monolith skip link target the new section.
+- A working, explicitly labeled fictional outpatient workflow concept has three selectable stages: patient intake, appointment scheduling and care coordination. Demo actions change component-local state only; nothing is sent or persisted, no fabricated project metrics or real clinical data.
+- Desktop has an editorial split and two-column explorer; phones stack the workflow and demo. Remaining industries are deferred until this treatment is approved.
+
+### KODE phase 4B — industry landing-page architecture
+- `frontend/src/lib/industries.ts` is the registry shared by the router, Vite static-route copying, homepage navigator, industry pages and footer. Routes: Healthcare, Fintech, AI & SaaS, Enterprise and E-commerce under `/industries/... `. Index-file and trailing-slash deep links work in path mode; the existing hash mode also works.
+- The homepage no longer contains the full Healthcare demo. It has a compact, keyboard/mouse-accessible industry index with direct links; the original healthcare concept now lives on its own landing page.
+- Additional fictional concepts are stateful: payment matching, predefined support triage, equipment handover and order fulfilment. They do not access a backend or claim real results. Each landing page has its own title, capabilities, related industries and an industry-prefilled contact link.
+- Architecture first; sector art direction, real case studies, SEO pre-rendering and final visual audit remain pending.
+
+### KODE phase 4C — industry motion and editorial landing-page content
+- The hover navigator uses a persistent panel with mounted, inert/aria-hidden inactive layers. CSS crossfades the content, not the panel, and grid stacking keeps the dimensions stable. Reduced motion switches instantly.
+- Every industry receives an original sector-specific visual product concept (HTML/CSS), a split editorial hero, three practical solution directions and proposed deliverables, plus a direct jump to the existing interactive demo. No client work, performance promises, live systems or fabricated case studies are implied.
+- The remaining art direction can be refined using owner-provided screenshots, photographs and authentic case studies later.

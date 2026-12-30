@@ -13,6 +13,7 @@ import { SectionLink } from './SectionLink';
  * are reached from those sections and from the footer.
  */
 export const SECTIONS = [
+  { id: 'industries', label: 'Industries' },
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'work', label: 'Work' },

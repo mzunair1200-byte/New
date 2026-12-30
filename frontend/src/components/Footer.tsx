@@ -1,5 +1,6 @@
 import { COMPANY, CONTENT, DIVISIONS, clean, isPlaceholder } from '../lib/content';
 import { Link } from '../lib/router';
+import { INDUSTRIES, industryPath } from '../lib/industries';
 import { Arrow } from './Icons';
 import { Logo } from './Logo';
 
@@ -70,6 +71,10 @@ export function Footer() {
             </ul>
           </div>
         </div>
+        <nav className="footer-industries" aria-label="Industries">
+          <h2>Industries</h2>
+          <ul>{INDUSTRIES.map((item) => <li key={item.id}><Link to={industryPath(item.id)}>{item.name}</Link></li>)}</ul>
+        </nav>
         <div className="footer-word" aria-hidden="true">
           Tech × Media.
         </div>
