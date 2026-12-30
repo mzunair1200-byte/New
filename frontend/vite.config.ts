@@ -51,11 +51,13 @@ export default defineConfig(({ mode }) => {
   return {
     base: isArtifact ? './' : env.VITE_BASE || '/',
     plugins: [react(), staticRoutes(!isArtifact), previewMeta(isArtifact)],
-    server: {
-      port: 5173,
-      // Lets the frontend import ../content/company.json during development.
-      fs: { allow: [resolve(__dirname, '..')] },
-    },
+    //Editted to allow Cloudflare Pages to serve the site from a subdomain, e.g. https://my-site.trycloudflare.com
+    server: { 
+    host: '0.0.0.0',
+    port: 5173,
+    allowedHosts: ['unending-harness-duo.ngrok-free.dev'],
+    fs: { allow: [resolve(__dirname, '..')] },
+  },
     build: {
       target: 'es2022',
       chunkSizeWarningLimit: 1200,
