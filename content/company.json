@@ -20,6 +20,12 @@
       "tiktok": ""
     }
   },
+  "hero": {
+    "eyebrow": "Digital agency · Tech & Media",
+    "headline": ["Built for", "what’s next."],
+    "description": "We design and build websites, apps and AI tools, and create the media that brings them to life.",
+    "workLabel": "See our work"
+  },
   "cta": {
     "label": "Book a free consultation",
     "short": "Book a call"

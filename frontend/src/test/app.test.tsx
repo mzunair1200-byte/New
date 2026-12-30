@@ -28,7 +28,7 @@ afterEach(() => {
 });
 
 const ROUTES: [string, RegExp][] = [
-  ['/', /Websites and stories people stop for/],
+  ['/', /Built for what’s next/],
   ['/tech', /Software that does real work/],
   ['/media', /Photo and video that make people stop scrolling/],
   ['/work', /Projects we are proud of/],
@@ -43,6 +43,15 @@ describe('pages', () => {
     history.replaceState(null, '', path);
     render(<App />);
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeTruthy();
+  });
+
+  it('keeps the static hero useful without rendering fake proof metrics', () => {
+    render(<App />);
+    const hero = screen.getByRole('region', { name: 'Introduction' });
+    expect(hero.classList.contains('hero--static')).toBe(true);
+    expect(hero.querySelector('.hero-stats')).toBeNull();
+    expect(hero.querySelector('a[href="/contact"]')).toBeTruthy();
+    expect(hero.querySelector('a[href="/#work"]')).toBeTruthy();
   });
 
   it('navigates client-side to a division page', () => {

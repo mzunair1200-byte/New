@@ -4,6 +4,7 @@ import { useActiveSection } from '../lib/hooks';
 import { Link, useRouter } from '../lib/router';
 import { scrollToTop } from '../lib/scroll';
 import { Logo } from './Logo';
+import { Arrow } from './Icons';
 import { SectionLink } from './SectionLink';
 
 /**
@@ -37,10 +38,18 @@ export function Header() {
   // Close the mobile menu on navigation and on Escape; lock scrolling while open.
   useEffect(() => setOpen(false), [page]);
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onResize = () => { if (window.innerWidth > 1080) setOpen(false); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
   }, [open]);
 
   return (
@@ -76,15 +85,14 @@ export function Header() {
               </li>
             ))}
             <li className="nav-cta-mobile">
-              <Link to="/contact" className="btn">
+              <Link to="/contact" className="btn" onClick={() => setOpen(false)}>
                 {CONTENT.cta.label}
               </Link>
             </li>
           </ul>
         </nav>
         <Link to="/contact" className="btn btn--sm header-cta">
-          <span className="cta-long">{CONTENT.cta.label}</span>
-          <span className="cta-short" aria-hidden="true">{CONTENT.cta.short}</span>
+          {CONTENT.cta.short} <Arrow size={15} />
         </Link>
         <button
           className="menu-toggle"

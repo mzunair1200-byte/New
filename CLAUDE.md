@@ -81,7 +81,7 @@ pytest
   marked with `aria-current="location"` (`useActiveSection`).
 - Detail pages (/tech, /media, /work, /packages, /about, /contact) are reached
   from the sections and the footer. Phones keep a short "Book a call" in the header.
-- The pinned hero has a "Skip intro" link on wide screens.
+- The pinned hero has a "Skip intro" link on desktop and mobile; the static fallback needs no skip.
 
 ## 3D (how it works)
 
@@ -189,9 +189,11 @@ pytest
 
 - **2026-12-30 (KODE redesign foundation)**: working KODE name, monochrome mark, Manrope, Cinematic Ember tokens and solid base surfaces. Existing 3D and navigation retained. Build and visual checks pending local dependency install.
 
+- **2026-12-30 (KODE phase 2A)**: redesigned home hero and navigation with an editorial headline, minimal navigation, direct CTAs, and no placeholder proof or repeated process card. Portal scene and camera unchanged. Static layout remains readable. No new dependencies; local build and browser checks pending.
+
 ## Next goals (website)
 
-1. Install `@fontsource-variable/manrope`, build/test, then redesign hero and navigation with a readiness-aware loader. Keep the original scene until the new hybrid concept is proven.
+1. Build/test and review the new hero and navigation. Next, prototype the readiness-aware KODE loader and hybrid architectural scene; keep the portal until the replacement is proven.
 2. Check every page in a real browser (desktop and phone): the portal hero's
    camera walk, text readability over the 3D, and frame rate on low-end Android.
 3. Model signature props in Blender (for example the glass block and lens, or

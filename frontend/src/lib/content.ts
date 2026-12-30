@@ -64,6 +64,7 @@ export interface Content {
     responseTime: string;
     social: Record<string, string>;
   };
+  hero: { eyebrow: string; headline: [string, string]; description: string; workLabel: string };
   cta: { label: string; short: string };
   divisions: Division[];
   combos: { title: string; divisions: DivisionId[]; text: string }[];
@@ -73,7 +74,7 @@ export interface Content {
   techQuote: { title: string; text: string; steps: string[] };
   work: WorkItem[];
   testimonials: { quote: string; name: string; role: string }[];
-  /** Hero stats card. Values stay placeholders until real numbers are confirmed. */
+  /** Reserved proof metrics. Values stay placeholders until real numbers are confirmed. */
   stats: { value: string; label: string }[];
   about: {
     headline: string;
